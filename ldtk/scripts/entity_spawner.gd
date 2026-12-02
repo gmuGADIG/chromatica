@@ -2,23 +2,23 @@ extends Node
 class_name EntitySpawner
 
 ## The layer from which the entities are spawned.
-@export var entity_layer : LDTKEntityLayer
 
-@onready var enemy_spawner : EnemySpawner = $EnemySpawner
+@export var loaded_enemies : Array[Enemy]
 
-func _ready() -> void:
+func load_entities(entity_layer : LDTKEntityLayer) -> void:
+	##TODO: Unload already existing enemies
+	
+	
 	var enemies : Array
 	var room_transitions : Array
 	
-	for entity in entity_layer.entities:
+	for entity in entity_layer:
 		if entity_has_tag(entity, "Enemy"):
 			enemies.append(entity)
-		elif entity_has_tag(entity, "Room_Transition"):
-			room_transitions.append(entity)
 	
 	#print("Enemies: ", enemies.size(), ", Room Transitions: ", room_transitions.size())
 	
-	enemy_spawner.spawn_enemies(enemies)
+	spawn_enemies(enemies)
 
 ## Returns whether the given entity has a specified tag.
 func entity_has_tag(entity: Variant, query : String) -> bool:
@@ -29,3 +29,7 @@ func entity_has_tag(entity: Variant, query : String) -> bool:
 	
 	var tags = definition.get("tags", [])
 	return query in tags
+
+
+func spawn_enemies(enemies : Array) -> void:
+	pass
