@@ -10,41 +10,47 @@
 [ext_resource type="PackedScene" uid="uid://byyspl5sf8uhg" path="res://character/enemy/carpenter_bee/carpenter_bee.tscn" id="6_p5yow"]
 [ext_resource type="PackedScene" uid="uid://celweuiliojoc" path="res://world/colorable/WindPlant/wind_plant.tscn" id="8_n61ly"]
 [ext_resource type="PackedScene" uid="uid://c6ob4a5w3riaf" path="res://pickup/paint_bucket/paint_bucket.tscn" id="8_wnpta"]
+[ext_resource type="Resource" uid="uid://b4qyqurveaq42" path="res://character/npc/npcs/sorceress/sorceress.tres" id="11_j328r"]
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 
-[node name="Npc" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
+[node name="Garonic" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
 position = Vector2(2824, 2720)
 npc_data = ExtResource("3_hjby2")
 dialogue_csv = "res://systems/dialogue/data/garf.csv"
 
-[node name="Npc2" parent="." index="3" unique_id=1484437760 instance=ExtResource("2_dthq0")]
+[node name="Ren" parent="." index="3" unique_id=1484437760 instance=ExtResource("2_dthq0")]
 position = Vector2(2516, 2704)
 npc_data = ExtResource("5_p5yow")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
-[node name="Beebo" parent="." index="4" unique_id=290295400 instance=ExtResource("2_dthq0")]
-position = Vector2(2288, 2695)
+[node name="Sorceress" parent="." index="4" unique_id=1895689378 instance=ExtResource("2_dthq0")]
+position = Vector2(2242, 2704)
+npc_data = ExtResource("11_j328r")
+dialogue_csv = "res://systems/dialogue/data/ren.csv"
+
+[node name="Beebo" parent="." index="5" unique_id=290295400 instance=ExtResource("2_dthq0")]
+position = Vector2(3066, 2695)
 npc_data = ExtResource("5_ltgpm")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
-[node name="CarpenterBee" parent="." index="5" unique_id=615538230 instance=ExtResource("6_p5yow")]
-position = Vector2(1198, 2394)
-
-[node name="Pickup" parent="." index="6" unique_id=1498291215 instance=ExtResource("8_wnpta")]
-position = Vector2(3392, 2792)
-
-[node name="WindPlant" parent="." index="7" unique_id=528316572 instance=ExtResource("8_n61ly")]
-position = Vector2(4038, 2818)
-
-[node name="Lizard" parent="." index="8" unique_id=43181616 instance=ExtResource("2_n61ly")]
-position = Vector2(7144, 2560)
-
-[node name="HermitCrab" parent="." index="9" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
-position = Vector2(1576, 2816)
-
-[node name="farmer" parent="." index="10" unique_id=1873880295 instance=ExtResource("2_dthq0")]
-position = Vector2(2048, 2624)
+[node name="Farmer" parent="." index="6" unique_id=1873880295 instance=ExtResource("2_dthq0")]
+position = Vector2(2036, 2624)
 npc_data = ExtResource("11_o17l2")
 dialogue_csv = "res://systems/dialogue/data/test_dialogue_cutscene.csv"
+
+[node name="Pickup" parent="." index="7" unique_id=1498291215 instance=ExtResource("8_wnpta")]
+position = Vector2(3392, 2792)
+
+[node name="WindPlant" parent="." index="8" unique_id=528316572 instance=ExtResource("8_n61ly")]
+position = Vector2(4038, 2818)
+
+[node name="CarpenterBee" parent="." index="9" unique_id=615538230 instance=ExtResource("6_p5yow")]
+position = Vector2(1198, 2394)
+
+[node name="Lizard" parent="." index="10" unique_id=43181616 instance=ExtResource("2_n61ly")]
+position = Vector2(7144, 2560)
+
+[node name="HermitCrab" parent="." index="11" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
+position = Vector2(1576, 2816)

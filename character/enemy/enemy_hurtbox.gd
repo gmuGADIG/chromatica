@@ -41,6 +41,7 @@ func try_damage_player(area: Area2D, amount: int, color: Paint.Hue) -> bool:
 	# also show up, so only accept ones that belong to the Player.
 	if not (area is PlayerHitbox):
 		return false
+
 	
 	var player_hitbox := area as PlayerHitbox
 
@@ -51,6 +52,7 @@ func try_damage_player(area: Area2D, amount: int, color: Paint.Hue) -> bool:
 
 	# Type safety
 	var info := DamageInfo.new(amount, color, knockback_force, dir_to_player_hitbox)
+
 	
 	# More method call type safety
 	player_hitbox.hit(info)
