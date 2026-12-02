@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cmh10pjd7x2k5"]
+
+[ext_resource type="PackedScene" uid="uid://bwwqteif31qbh" path="res://ldtk/chromatica.ldtk" id="1_y4vj7"]
+[ext_resource type="PackedScene" uid="uid://c8q0684rdd6yr" path="res://character/player/player.tscn" id="2_l3vob"]
+
+[node name="chromatica" unique_id=910913092 instance=ExtResource("1_y4vj7")]
+
+[node name="Player" parent="." index="4" unique_id=1162272003 instance=ExtResource("2_l3vob")]
+position = Vector2(4424, 2735)
+
+[node name="Camera2D" type="Camera2D" parent="Player" index="16" unique_id=1422373420]
+position = Vector2(-5, -587)
+zoom = Vector2(0.37, 0.37)
