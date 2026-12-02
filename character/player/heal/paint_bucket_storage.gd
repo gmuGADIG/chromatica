@@ -65,6 +65,7 @@ func _heal() -> void:
 
 func _exit_heal() -> void:
 	heal_shader.hide()
+	heal_timer.stop()
 	player.state = Player.State.NONE
 
 func add_paint_bucket():
