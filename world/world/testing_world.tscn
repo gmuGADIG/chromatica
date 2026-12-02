@@ -42,5 +42,3 @@ position = Vector2(7144, 2560)
 
 [node name="HermitCrab" parent="." index="9" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
 position = Vector2(1576, 2816)
-
-[editable path="CanvasLayer/Hud"]

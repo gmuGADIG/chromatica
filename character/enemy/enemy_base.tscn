@@ -10,6 +10,8 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l7srf"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7srf"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d0bka"]
 size = Vector2(89, 162)
 
