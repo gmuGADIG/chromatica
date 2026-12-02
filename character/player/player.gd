@@ -14,6 +14,7 @@ enum State{
 	DASH_SLASH,
 	HEALING,
 	DAMAGED,
+	DEAD
 }	
 
 var state : State = State.NONE:

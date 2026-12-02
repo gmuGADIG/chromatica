@@ -64,7 +64,7 @@ var last_horizontal_direction : float = 1.0
 
 func _input(event: InputEvent) -> void:
 
-	if not player.in_state([ Player.State.NONE, Player.State.BRUSH_SWING ]):
+	if not player.in_state([ Player.State.NONE, Player.State.BRUSH_SWING, Player.State.DEAD]):
 		return
 
 	##Jump Inputs
@@ -129,7 +129,8 @@ func _physics_process(delta: float) -> void:
 			Player.State.NONE,
 			Player.State.BRUSH_SWING,
 			Player.State.HEALING,
-			Player.State.DAMAGED
+			Player.State.DAMAGED,
+			Player.State.DEAD
 	]):
 		player.move_and_slide()
 	
