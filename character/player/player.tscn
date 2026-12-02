@@ -186,14 +186,17 @@ swing_duration = 0.3
 [node name="SlashTimer" type="Timer" parent="Attacks/DashSlash" unique_id=505257000]
 wait_time = 0.3
 
-[node name="RangedAttack" type="Node2D" parent="Attacks" unique_id=1394425795 node_paths=PackedStringArray("player", "player_movement")]
+[node name="RangedAttack" type="Node2D" parent="Attacks" unique_id=1394425795 node_paths=PackedStringArray("player", "player_movement", "cooldown_timer")]
 position = Vector2(0, -120)
 script = ExtResource("9_qh58e")
 player = NodePath("../..")
 player_movement = NodePath("../../PlayerMovement")
 projectile_packed = ExtResource("10_hr31g")
 launch_speed = 2000.0
+cooldown_timer = NodePath("RangedAttackTimer")
 metadata/_custom_type_script = "uid://b2hybtygkkyei"
+
+[node name="RangedAttackTimer" type="Timer" parent="Attacks/RangedAttack" unique_id=1352075016]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667189588]
 position = Vector2(0, -120)
@@ -288,9 +291,6 @@ player_health = NodePath("../PlayerHealthComponent")
 heal_timer = NodePath("HealingTimer")
 heal_shader = NodePath("HealingShader")
 heal_particles = NodePath("CPUParticles2D")
-starting_max_paint_buckets = null
-base_bucket_heal_amount = null
-heal_duration = null
 metadata/_custom_type_script = "uid://qlt4frhdub1y"
 
 [node name="HealingShader" type="Sprite2D" parent="PaintBucketStorage" unique_id=39700630]

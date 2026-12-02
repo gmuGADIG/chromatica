@@ -2,7 +2,7 @@ class_name PaintBucketStorage
 extends Node2D
 
 @export var player : Player
-@export var player_health : HealthComponent
+@export var player_health : PlayerHealthComponent
 @export var heal_timer : Timer
 @export var heal_shader : Sprite2D
 @export var heal_particles : CPUParticles2D
@@ -46,7 +46,9 @@ func _process(delta: float) -> void:
 		#print(has_bucket)
 		var correct_state := player.state == Player.State.NONE
 		var grounded := player.is_on_floor()
-		if has_bucket and correct_state and grounded:
+		var at_full_hp := player_health.hp == player_health.maximum_hp_player
+		var dead := player_health.hp == 0
+		if has_bucket and correct_state and grounded and not at_full_hp and not dead:
 			player.state = Player.State.HEALING
 			heal_timer.start(heal_duration)
 			heal_shader.show()

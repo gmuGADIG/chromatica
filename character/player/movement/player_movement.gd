@@ -226,11 +226,16 @@ func early_release() -> void:
 		can_early_jump_release = false
 	
 func _on_player_hitbox_player_hit(knockback: Vector2) -> void:
-	player.state = Player.State.DAMAGED
+	
+		
 	print("damaged")
 	player.velocity.x = knockback.x
 	player.velocity.y = -1200
 	
+	if player.state == Player.State.DEAD:
+		return
+	
+	player.state = Player.State.DAMAGED
 	await get_tree().create_timer(0.5).timeout
 	print("undamaged")
 	player.state = Player.State.NONE
