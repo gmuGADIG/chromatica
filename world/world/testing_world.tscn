@@ -26,7 +26,7 @@ npc_data = ExtResource("5_p5yow")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
 [node name="Sorceress" parent="." index="4" unique_id=1895689378 instance=ExtResource("2_dthq0")]
-position = Vector2(2242, 2704)
+position = Vector2(2242, 2706)
 npc_data = ExtResource("11_j328r")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
