@@ -32,7 +32,6 @@ recovery_time = 0.3
 claw_particles = NodePath("ClawParticles")
 clam_duration = 3.0
 arrive_distance = 400.0
-knockback_force = 2000.0
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1125582819]
 position = Vector2(0, -200)

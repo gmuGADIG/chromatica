@@ -32,7 +32,7 @@
 [ext_resource type="Script" uid="uid://btvuer81245c0" path="res://ui/screen_vignette/vignette.gd" id="27_4u7af"]
 [ext_resource type="PackedScene" uid="uid://clra6nv8aoo0u" path="res://ui/hud/hud.tscn" id="31_r212m"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gte1"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r212m"]
 size = Vector2(164, 256)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oul6g"]
@@ -155,7 +155,7 @@ metadata/_custom_type_script = "uid://cg00jpsjgo1fo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attacks/Uppercut/PlayerHurtbox" unique_id=1886765406]
 position = Vector2(110, 0)
-shape = SubResource("RectangleShape2D_7gte1")
+shape = SubResource("RectangleShape2D_r212m")
 
 [node name="Sprite2D" type="Sprite2D" parent="Attacks/Uppercut/PlayerHurtbox" unique_id=643035562]
 position = Vector2(112, -8)
@@ -246,10 +246,11 @@ shape = SubResource("RectangleShape2D_oul6g")
 [node name="Paint Guard" parent="." unique_id=933931754 node_paths=PackedStringArray("invuln_component") instance=ExtResource("15_fkbv7")]
 invuln_component = NodePath("../InvulnComponent")
 
-[node name="PlayerPickupRegion" type="Area2D" parent="." unique_id=1652643375]
+[node name="PlayerPickupRegion" type="Area2D" parent="." unique_id=1652643375 node_paths=PackedStringArray("paint_bucket_storage")]
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("10_qh58e")
+paint_bucket_storage = NodePath("../PaintBucketStorage")
 metadata/_custom_type_script = "uid://qsjyr53tj0c1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerPickupRegion" unique_id=1466356474]
@@ -334,7 +335,6 @@ threshold_percentage = 34.0
 player_health = NodePath("../../PlayerHealthComponent")
 metadata/_custom_type_script = "uid://btvuer81245c0"
 
-[connection signal="player_hit" from="PlayerHitbox" to="PlayerMovement" method="_on_player_hitbox_player_hit"]
 [node name="Hud" parent="CanvasLayer" unique_id=916575799 instance=ExtResource("31_r212m")]
 
 [node name="PlayerColorUI" parent="CanvasLayer/Hud" index="0" unique_id=1714647978 node_paths=PackedStringArray("player_paint_selector")]
@@ -342,6 +342,8 @@ player_paint_selector = NodePath("../../../ColorSelectionComponent")
 
 [node name="PlayerHealthUI" parent="CanvasLayer/Hud" index="1" unique_id=1286990881 node_paths=PackedStringArray("player_health")]
 player_health = NodePath("../../../PlayerHealthComponent")
+
+[connection signal="player_hit" from="PlayerHitbox" to="PlayerMovement" method="_on_player_hitbox_player_hit"]
 
 [editable path="PlayerHitbox"]
 [editable path="CanvasLayer/Hud"]
