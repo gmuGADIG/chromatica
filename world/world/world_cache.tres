@@ -3,62 +3,331 @@
 [ext_resource type="Script" uid="uid://cnwiid7bd5x7u" path="res://world/world/room_data.gd" id="1_d247u"]
 [ext_resource type="Script" uid="uid://b6tixspcch8b5" path="res://world/world/world_cache.gd" id="2_t1xd1"]
 
-[sub_resource type="Resource" id="Resource_d247u"]
+[sub_resource type="Resource" id="Resource_g2643"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level14.scn"
+world_position = Vector2(-12, -7692)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["ec830b00-bde0-11f1-a212-f922df620046", "ff855cd0-bde0-11f1-b386-0740919c1070", "0542c8b0-bde0-11f1-b386-19925071e798", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "fac36b60-bde0-11f1-a212-511e37ea5bef"])
+
+[sub_resource type="Resource" id="Resource_v8wvq"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level10.scn"
+world_position = Vector2(14336, -8832)
+size = Vector2(3840, 3968)
+
+[sub_resource type="Resource" id="Resource_no1pj"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level1.scn"
+world_position = Vector2(-9228, -2316)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["404fed10-bde0-11f1-9762-37b682ce597f", "66a8e160-bde0-11f1-9cb2-d17307ed4f6f", "e286eed0-bde0-11f1-9cb2-7784d3c9fd8e"])
+
+[sub_resource type="Resource" id="Resource_gxgx4"]
 script = ExtResource("1_d247u")
 room_path = "res://ldtk/levels/TestWorld/Level_2.scn"
 size = Vector2(5248, 3328)
-adjacent_rooms = Array[String](["394a8610-96d0-11f1-93be-9b3cf3013799"])
+adjacent_rooms = Array[String](["e1e1cf70-bde0-11f1-a54d-fb7c9bac9ed3", "394a8610-96d0-11f1-93be-9b3cf3013799"])
 
-[sub_resource type="Resource" id="Resource_octpm"]
+[sub_resource type="Resource" id="Resource_3x3s0"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level15.scn"
+world_position = Vector2(3060, -7692)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["01143a30-bde0-11f1-b386-6b33d9fc9d8f", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "fac36b60-bde0-11f1-a212-511e37ea5bef"])
+
+[sub_resource type="Resource" id="Resource_uogq6"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level6.scn"
+world_position = Vector2(30976, 5760)
+size = Vector2(8064, 2560)
+adjacent_rooms = Array[String](["caf37730-bde0-11f1-9542-4540635551cf", "3f18b460-bde0-11f1-9542-1556e27b420b"])
+
+[sub_resource type="Resource" id="Resource_fewlp"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level5.scn"
+world_position = Vector2(-3084, -2316)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["e286eed0-bde0-11f1-9cb2-7784d3c9fd8e", "a73398a0-bde0-11f1-9cb2-a309c4d381ba", "d5da3870-bde0-11f1-a212-e7808152c777", "77ce2750-bde0-11f1-9cb2-975ca202798e"])
+
+[sub_resource type="Resource" id="Resource_6r4rr"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level5.scn"
+world_position = Vector2(22144, 4608)
+size = Vector2(5376, 2048)
+adjacent_rooms = Array[String](["d4b92270-bde0-11f1-aa76-9da092505e8f", "3f18b460-bde0-11f1-9542-1556e27b420b"])
+
+[sub_resource type="Resource" id="Resource_7rn8j"]
 script = ExtResource("1_d247u")
 room_path = "res://ldtk/levels/TestWorld/Test2.scn"
 world_position = Vector2(5248, -1920)
 size = Vector2(7296, 5248)
 adjacent_rooms = Array[String](["0422f9d0-96d0-11f1-a239-d7fe97153aa0", "5d7667b0-bde0-11f1-b683-bb88aaf7424a"])
 
+[sub_resource type="Resource" id="Resource_nthps"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level8.scn"
+world_position = Vector2(27520, 4608)
+size = Vector2(3456, 2048)
+adjacent_rooms = Array[String](["d4b92270-bde0-11f1-aa76-9da092505e8f", "3f96a960-bde0-11f1-9329-6dc6e52d49a7", "3496f490-bde0-11f1-9542-61b65b881075", "21263b30-bde0-11f1-9542-81d6a75f36e4"])
+
+[sub_resource type="Resource" id="Resource_icg3w"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level3.scn"
+world_position = Vector2(30976, -5888)
+size = Vector2(6912, 10496)
+adjacent_rooms = Array[String](["d4b92270-bde0-11f1-aa76-9da092505e8f", "f0f7bff0-bde0-11f1-9329-ed8bd46a91fa", "3f18b460-bde0-11f1-9542-1556e27b420b"])
+
+[sub_resource type="Resource" id="Resource_ehq8u"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level0.scn"
+world_position = Vector2(-9228, -524)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["035e3540-bde0-11f1-9cb2-29c87f35e280", "f2bbdde0-bde0-11f1-a212-e14ee76d3a56", "f48a8360-bde0-11f1-a212-5be06610287a"])
+
 [sub_resource type="Resource" id="Resource_t1xd1"]
 script = ExtResource("1_d247u")
-room_path = "res://ldtk/levels/TestWorld/Level_3.scn"
+room_path = "res://ldtk/levels/TestWorld/BlueDomain_Level1.scn"
+world_position = Vector2(13952, 3328)
+size = Vector2(6144, 4736)
+adjacent_rooms = Array[String](["5d7667b0-bde0-11f1-b683-bb88aaf7424a", "754252f0-bde0-11f1-b683-cdf370cdfdde", "7732ff60-bde0-11f1-b683-bff43657f71b", "7aff49a0-bde0-11f1-b683-15996a95df01"])
+
+[sub_resource type="Resource" id="Resource_octpm"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/TestWorld_Level18.scn"
 world_position = Vector2(12544, 1024)
 size = Vector2(1920, 2304)
-adjacent_rooms = Array[String](["394a8610-96d0-11f1-93be-9b3cf3013799", "754252f0-bde0-11f1-b683-cdf370cdfdde"])
+adjacent_rooms = Array[String](["5564b330-bde0-11f1-959f-179d63fe71d9", "394a8610-96d0-11f1-93be-9b3cf3013799", "754252f0-bde0-11f1-b683-cdf370cdfdde"])
 
-[sub_resource type="Resource" id="Resource_ukolr"]
+[sub_resource type="Resource" id="Resource_33xtr"]
 script = ExtResource("1_d247u")
-room_path = "res://ldtk/levels/TestWorld/Level_4.scn"
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level2.scn"
+world_position = Vector2(-9228, -4108)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["035e3540-bde0-11f1-9cb2-29c87f35e280", "e286eed0-bde0-11f1-9cb2-7784d3c9fd8e"])
+
+[sub_resource type="Resource" id="Resource_ag1y1"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level9.scn"
+world_position = Vector2(19712, -13952)
+size = Vector2(3072, 3584)
+
+[sub_resource type="Resource" id="Resource_c8sf5"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/TestWorld_Level19.scn"
 world_position = Vector2(14464, 1024)
 size = Vector2(1920, 2304)
-adjacent_rooms = Array[String](["5d7667b0-bde0-11f1-b683-bb88aaf7424a", "7732ff60-bde0-11f1-b683-bff43657f71b"])
+adjacent_rooms = Array[String](["5564b330-bde0-11f1-959f-179d63fe71d9", "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "7732ff60-bde0-11f1-b683-bff43657f71b"])
+
+[sub_resource type="Resource" id="Resource_ykca2"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/TestWorld_Level20.scn"
+world_position = Vector2(16384, 1024)
+size = Vector2(1920, 2304)
+adjacent_rooms = Array[String](["5564b330-bde0-11f1-959f-179d63fe71d9", "754252f0-bde0-11f1-b683-cdf370cdfdde", "7aff49a0-bde0-11f1-b683-15996a95df01"])
+
+[sub_resource type="Resource" id="Resource_usqr8"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level10.scn"
+world_position = Vector2(-12, -4108)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["a73398a0-bde0-11f1-9cb2-a309c4d381ba", "28d6d6b0-bde0-11f1-a212-27ebeb07a82f", "e3332990-bde0-11f1-a212-759e1e858cf0", "ec830b00-bde0-11f1-a212-f922df620046", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "fac36b60-bde0-11f1-a212-511e37ea5bef"])
+
+[sub_resource type="Resource" id="Resource_kgor0"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/TestWorld_Level21.scn"
+world_position = Vector2(18304, 1024)
+size = Vector2(1920, 2304)
+adjacent_rooms = Array[String](["5564b330-bde0-11f1-959f-179d63fe71d9", "7732ff60-bde0-11f1-b683-bff43657f71b", "7ce23a70-bde0-11f1-b683-f19e4ce3b01e"])
+
+[sub_resource type="Resource" id="Resource_x6431"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/TestWorld_Level22.scn"
+world_position = Vector2(20224, 1024)
+size = Vector2(1920, 2304)
+adjacent_rooms = Array[String](["ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "95217330-bde0-11f1-aa76-9d59260e0377", "7aff49a0-bde0-11f1-b683-15996a95df01"])
 
 [sub_resource type="Resource" id="Resource_beveh"]
 script = ExtResource("1_d247u")
-room_path = "res://ldtk/levels/TestWorld/Level_5.scn"
-world_position = Vector2(16384, 1024)
-size = Vector2(1920, 2304)
-adjacent_rooms = Array[String](["754252f0-bde0-11f1-b683-cdf370cdfdde", "7aff49a0-bde0-11f1-b683-15996a95df01"])
+room_path = "res://ldtk/levels/TestWorld/BlueDomain_Level3.scn"
+world_position = Vector2(2048, 8704)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["e1e1cf70-bde0-11f1-a54d-fb7c9bac9ed3"])
+
+[sub_resource type="Resource" id="Resource_d247u"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/BlueDomain_Level0.scn"
+world_position = Vector2(-8448, 4480)
+size = Vector2(7552, 4736)
+
+[sub_resource type="Resource" id="Resource_ais5m"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level1.scn"
+world_position = Vector2(22144, 1408)
+size = Vector2(3584, 2176)
+adjacent_rooms = Array[String](["ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "d4b92270-bde0-11f1-aa76-9da092505e8f", "7ce23a70-bde0-11f1-b683-f19e4ce3b01e"])
 
 [sub_resource type="Resource" id="Resource_y01du"]
 script = ExtResource("1_d247u")
-room_path = "res://ldtk/levels/TestWorld/Level_6.scn"
-world_position = Vector2(18304, 1024)
-size = Vector2(1920, 2304)
-adjacent_rooms = Array[String](["7732ff60-bde0-11f1-b683-bff43657f71b", "7ce23a70-bde0-11f1-b683-f19e4ce3b01e"])
+room_path = "res://ldtk/levels/TestWorld/BlueDomain_Level4.scn"
+world_position = Vector2(8320, 6016)
+size = Vector2(4480, 2688)
+adjacent_rooms = Array[String](["e1e1cf70-bde0-11f1-a54d-fb7c9bac9ed3"])
 
-[sub_resource type="Resource" id="Resource_gxgx4"]
+[sub_resource type="Resource" id="Resource_ipp7c"]
 script = ExtResource("1_d247u")
-room_path = "res://ldtk/levels/TestWorld/Level_8.scn"
-world_position = Vector2(20224, 1024)
-size = Vector2(1920, 2304)
-adjacent_rooms = Array[String](["7aff49a0-bde0-11f1-b683-15996a95df01"])
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level4.scn"
+world_position = Vector2(-3084, -4108)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["e286eed0-bde0-11f1-9cb2-7784d3c9fd8e", "28d6d6b0-bde0-11f1-a212-27ebeb07a82f", "77ce2750-bde0-11f1-9cb2-975ca202798e", "ec830b00-bde0-11f1-a212-f922df620046", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde"])
+
+[sub_resource type="Resource" id="Resource_2pvam"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level7.scn"
+world_position = Vector2(39040, 4352)
+size = Vector2(8064, 2560)
+adjacent_rooms = Array[String](["21263b30-bde0-11f1-9542-81d6a75f36e4"])
+
+[sub_resource type="Resource" id="Resource_l84tm"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level2.scn"
+world_position = Vector2(25728, 2816)
+size = Vector2(5248, 1792)
+adjacent_rooms = Array[String](["95217330-bde0-11f1-aa76-9d59260e0377", "3f96a960-bde0-11f1-9329-6dc6e52d49a7", "3496f490-bde0-11f1-9542-61b65b881075", "3f18b460-bde0-11f1-9542-1556e27b420b"])
+
+[sub_resource type="Resource" id="Resource_0dhai"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level6.scn"
+world_position = Vector2(-3084, -524)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["28d6d6b0-bde0-11f1-a212-27ebeb07a82f", "eff43262-bde0-11f1-a212-61bd8cae0a58", "f2bbdde0-bde0-11f1-a212-e14ee76d3a56"])
+
+[sub_resource type="Resource" id="Resource_ukolr"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/BlueDomain_Level2.scn"
+world_position = Vector2(-896, 3328)
+size = Vector2(9216, 5376)
+adjacent_rooms = Array[String](["8e3f9d50-bde0-11f1-a4cf-f1c2bcb4137e", "7df0ca60-bde0-11f1-98fd-d9d98f62500a", "96906ff0-bde0-11f1-8c95-1b705fa4d689", "0422f9d0-96d0-11f1-a239-d7fe97153aa0", "394a8610-96d0-11f1-93be-9b3cf3013799"])
+
+[sub_resource type="Resource" id="Resource_glw6n"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level3.scn"
+world_position = Vector2(-6156, -4108)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["035e3540-bde0-11f1-9cb2-29c87f35e280", "66a8e160-bde0-11f1-9cb2-d17307ed4f6f", "a73398a0-bde0-11f1-9cb2-a309c4d381ba", "28d6d6b0-bde0-11f1-a212-27ebeb07a82f", "ec830b00-bde0-11f1-a212-f922df620046"])
+
+[sub_resource type="Resource" id="Resource_m0shh"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level11.scn"
+world_position = Vector2(3060, -4108)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["77ce2750-bde0-11f1-9cb2-975ca202798e", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "fac36b60-bde0-11f1-a212-511e37ea5bef"])
+
+[sub_resource type="Resource" id="Resource_quouo"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level0.scn"
+world_position = Vector2(21120, -512)
+size = Vector2(6784, 1920)
+adjacent_rooms = Array[String](["95217330-bde0-11f1-aa76-9d59260e0377", "f0f7bff0-bde0-11f1-9329-ed8bd46a91fa"])
+
+[sub_resource type="Resource" id="Resource_r75ee"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level12.scn"
+world_position = Vector2(-3084, -5900)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["e286eed0-bde0-11f1-9cb2-7784d3c9fd8e", "a73398a0-bde0-11f1-9cb2-a309c4d381ba", "77ce2750-bde0-11f1-9cb2-975ca202798e", "ff855cd0-bde0-11f1-b386-0740919c1070", "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde"])
+
+[sub_resource type="Resource" id="Resource_srwuh"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level7.scn"
+world_position = Vector2(-3084, 1268)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["d5da3870-bde0-11f1-a212-e7808152c777", "f2bbdde0-bde0-11f1-a212-e14ee76d3a56"])
+
+[sub_resource type="Resource" id="Resource_5v54g"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/YellowDomain_Level4.scn"
+world_position = Vector2(27904, -6656)
+size = Vector2(3072, 8192)
+adjacent_rooms = Array[String](["ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "3f96a960-bde0-11f1-9329-6dc6e52d49a7"])
+
+[sub_resource type="Resource" id="Resource_qwv2i"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level8.scn"
+world_position = Vector2(-6156, 1268)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["404fed10-bde0-11f1-9762-37b682ce597f", "d5da3870-bde0-11f1-a212-e7808152c777", "eff43262-bde0-11f1-a212-61bd8cae0a58", "f48a8360-bde0-11f1-a212-5be06610287a"])
+
+[sub_resource type="Resource" id="Resource_b28su"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level9.scn"
+world_position = Vector2(-9228, 1268)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["404fed10-bde0-11f1-9762-37b682ce597f", "f2bbdde0-bde0-11f1-a212-e14ee76d3a56"])
+
+[sub_resource type="Resource" id="Resource_ql0r8"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level16.scn"
+world_position = Vector2(-12, -5900)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["a73398a0-bde0-11f1-9cb2-a309c4d381ba", "77ce2750-bde0-11f1-9cb2-975ca202798e", "e3332990-bde0-11f1-a212-759e1e858cf0", "ec830b00-bde0-11f1-a212-f922df620046", "ff855cd0-bde0-11f1-b386-0740919c1070", "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "0542c8b0-bde0-11f1-b386-19925071e798", "fac36b60-bde0-11f1-a212-511e37ea5bef"])
+
+[sub_resource type="Resource" id="Resource_k6ii8"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level17.scn"
+world_position = Vector2(3060, -5900)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["77ce2750-bde0-11f1-9cb2-975ca202798e", "e3332990-bde0-11f1-a212-759e1e858cf0", "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "0542c8b0-bde0-11f1-b386-19925071e798", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde"])
+
+[sub_resource type="Resource" id="Resource_d2oyi"]
+script = ExtResource("1_d247u")
+room_path = "res://ldtk/levels/TestWorld/RedDomain_Level13.scn"
+world_position = Vector2(-3084, -7692)
+size = Vector2(3072, 1792)
+adjacent_rooms = Array[String](["ec830b00-bde0-11f1-a212-f922df620046", "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "f87cfdd2-bde0-11f1-a212-9fd3739d0cde"])
 
 [resource]
 script = ExtResource("2_t1xd1")
 room_data = Dictionary[String, ExtResource("1_d247u")]({
-"0422f9d0-96d0-11f1-a239-d7fe97153aa0": SubResource("Resource_d247u"),
-"394a8610-96d0-11f1-93be-9b3cf3013799": SubResource("Resource_octpm"),
-"5d7667b0-bde0-11f1-b683-bb88aaf7424a": SubResource("Resource_t1xd1"),
-"754252f0-bde0-11f1-b683-cdf370cdfdde": SubResource("Resource_ukolr"),
-"7732ff60-bde0-11f1-b683-bff43657f71b": SubResource("Resource_beveh"),
-"7aff49a0-bde0-11f1-b683-15996a95df01": SubResource("Resource_y01du"),
-"7ce23a70-bde0-11f1-b683-f19e4ce3b01e": SubResource("Resource_gxgx4")
+"01143a30-bde0-11f1-b386-6b33d9fc9d8f": SubResource("Resource_g2643"),
+"02f160d0-bde0-11f1-9542-d94065251b57": SubResource("Resource_v8wvq"),
+"035e3540-bde0-11f1-9cb2-29c87f35e280": SubResource("Resource_no1pj"),
+"0422f9d0-96d0-11f1-a239-d7fe97153aa0": SubResource("Resource_gxgx4"),
+"0542c8b0-bde0-11f1-b386-19925071e798": SubResource("Resource_3x3s0"),
+"21263b30-bde0-11f1-9542-81d6a75f36e4": SubResource("Resource_uogq6"),
+"28d6d6b0-bde0-11f1-a212-27ebeb07a82f": SubResource("Resource_fewlp"),
+"3496f490-bde0-11f1-9542-61b65b881075": SubResource("Resource_6r4rr"),
+"394a8610-96d0-11f1-93be-9b3cf3013799": SubResource("Resource_7rn8j"),
+"3f18b460-bde0-11f1-9542-1556e27b420b": SubResource("Resource_nthps"),
+"3f96a960-bde0-11f1-9329-6dc6e52d49a7": SubResource("Resource_icg3w"),
+"404fed10-bde0-11f1-9762-37b682ce597f": SubResource("Resource_ehq8u"),
+"5564b330-bde0-11f1-959f-179d63fe71d9": SubResource("Resource_t1xd1"),
+"5d7667b0-bde0-11f1-b683-bb88aaf7424a": SubResource("Resource_octpm"),
+"66a8e160-bde0-11f1-9cb2-d17307ed4f6f": SubResource("Resource_33xtr"),
+"72b02080-bde0-11f1-9542-3190607d79cb": SubResource("Resource_ag1y1"),
+"754252f0-bde0-11f1-b683-cdf370cdfdde": SubResource("Resource_c8sf5"),
+"7732ff60-bde0-11f1-b683-bff43657f71b": SubResource("Resource_ykca2"),
+"77ce2750-bde0-11f1-9cb2-975ca202798e": SubResource("Resource_usqr8"),
+"7aff49a0-bde0-11f1-b683-15996a95df01": SubResource("Resource_kgor0"),
+"7ce23a70-bde0-11f1-b683-f19e4ce3b01e": SubResource("Resource_x6431"),
+"7df0ca60-bde0-11f1-98fd-d9d98f62500a": SubResource("Resource_beveh"),
+"8e3f9d50-bde0-11f1-a4cf-f1c2bcb4137e": SubResource("Resource_d247u"),
+"95217330-bde0-11f1-aa76-9d59260e0377": SubResource("Resource_ais5m"),
+"96906ff0-bde0-11f1-8c95-1b705fa4d689": SubResource("Resource_y01du"),
+"a73398a0-bde0-11f1-9cb2-a309c4d381ba": SubResource("Resource_ipp7c"),
+"caf37730-bde0-11f1-9542-4540635551cf": SubResource("Resource_2pvam"),
+"d4b92270-bde0-11f1-aa76-9da092505e8f": SubResource("Resource_l84tm"),
+"d5da3870-bde0-11f1-a212-e7808152c777": SubResource("Resource_0dhai"),
+"e1e1cf70-bde0-11f1-a54d-fb7c9bac9ed3": SubResource("Resource_ukolr"),
+"e286eed0-bde0-11f1-9cb2-7784d3c9fd8e": SubResource("Resource_glw6n"),
+"e3332990-bde0-11f1-a212-759e1e858cf0": SubResource("Resource_m0shh"),
+"ea1878b1-bde0-11f1-a54d-6b0017a59a3b": SubResource("Resource_quouo"),
+"ec830b00-bde0-11f1-a212-f922df620046": SubResource("Resource_r75ee"),
+"eff43262-bde0-11f1-a212-61bd8cae0a58": SubResource("Resource_srwuh"),
+"f0f7bff0-bde0-11f1-9329-ed8bd46a91fa": SubResource("Resource_5v54g"),
+"f2bbdde0-bde0-11f1-a212-e14ee76d3a56": SubResource("Resource_qwv2i"),
+"f48a8360-bde0-11f1-a212-5be06610287a": SubResource("Resource_b28su"),
+"f87cfdd2-bde0-11f1-a212-9fd3739d0cde": SubResource("Resource_ql0r8"),
+"fac36b60-bde0-11f1-a212-511e37ea5bef": SubResource("Resource_k6ii8"),
+"ff855cd0-bde0-11f1-b386-0740919c1070": SubResource("Resource_d2oyi")
 })

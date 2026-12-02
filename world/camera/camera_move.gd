@@ -15,7 +15,7 @@ var relative_position : Vector2 = Vector2.ZERO
 @onready var world : World = get_tree().get_first_node_in_group("world")
 
 func _ready() -> void:
-d	world.room_changed.connect(_update_camera_bounds)
+	world.room_changed.connect(_update_camera_bounds)
 	
 func _update_camera_bounds() -> void:
 	var current_room : LDTKLevel = world.get_current_room()

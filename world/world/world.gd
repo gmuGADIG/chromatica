@@ -7,7 +7,7 @@ signal room_changed
 @export var player : Player
 ##Updates the association between iids and the level
 @export_category("World Cache")
-@export var region_folder_name : String = "TestWorld"
+@export var region_folder_name : String
 @export_tool_button("Update World Cache","Reload") var action : Callable = _generate_world_cache
 func _generate_world_cache() -> void:
 	if not (Engine.is_editor_hint() and OS.has_feature("editor_hint")):
