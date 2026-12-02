@@ -44,8 +44,10 @@ func try_damage_player(area: Area2D, amount: int, color: Paint.Hue) -> bool:
 	
 	var player_hitbox := area as PlayerHitbox
 
-	var pos := self.position
+	var pos := self.global_position
 	var dir_to_player_hitbox := pos.direction_to(player_hitbox.global_position)
+	dir_to_player_hitbox.y = 0
+	dir_to_player_hitbox = dir_to_player_hitbox.normalized()
 
 	# Type safety
 	var info := DamageInfo.new(amount, color, knockback_force, dir_to_player_hitbox)

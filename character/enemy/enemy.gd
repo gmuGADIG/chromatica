@@ -33,7 +33,9 @@ signal became_friendly
 
 @export var colorable_component : Colorable
 
-@export var knockback_force : float
+@export var hurtbox : EnemyHurtbox
+
+@export var knockback_force : float = 2000
 
 ## ----------------------------------------------------
 ## Movement group has migrated to @enemy_behavior.gd

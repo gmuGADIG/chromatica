@@ -24,13 +24,14 @@ _data = {
 &"idle": SubResource("Animation_l7srf")
 }
 
-[node name="EnemyBase" type="CharacterBody2D" unique_id=43181616 node_paths=PackedStringArray("health_component", "hitbox", "health_bar", "colorable_component", "sprite")]
+[node name="EnemyBase" type="CharacterBody2D" unique_id=43181616 node_paths=PackedStringArray("health_component", "hitbox", "health_bar", "colorable_component", "hurtbox", "sprite")]
 collision_layer = 0
 script = ExtResource("1_l7srf")
 health_component = NodePath("HealthComponent")
 hitbox = NodePath("EnemyHitbox")
 health_bar = NodePath("HealthBar")
 colorable_component = NodePath("ColorableComponent")
+hurtbox = NodePath("EnemyHurtbox")
 sprite = NodePath("AnimatedSprite2D")
 
 [node name="ColorableUI" parent="." unique_id=1819435004 node_paths=PackedStringArray("colorable_component") instance=ExtResource("2_th2e7")]
@@ -83,3 +84,11 @@ shape = SubResource("RectangleShape2D_l7srf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2132311636]
 libraries/ = SubResource("AnimationLibrary_h3dsv")
+
+[node name="EnemyHurtbox" type="Area2D" parent="." unique_id=1753290541]
+position = Vector2(0, -81)
+script = ExtResource("8_th2e7")
+metadata/_custom_type_script = "uid://cfpmjv5rbi8qo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=688316632]
+shape = SubResource("RectangleShape2D_d0bka")

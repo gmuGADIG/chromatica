@@ -92,11 +92,11 @@ func _physics_process(delta: float) -> void:
 	var lock_input : bool = (
 			not player.in_state([
 					Player.State.NONE,
-					Player.State.BRUSH_SWING,
+					Player.State.BRUSH_SWING
 			])
 			or Dialogue.is_playing()
 	)
-	
+	print(lock_input)
 	if not player.is_on_floor():
 		apply_gravity(delta)
 	
@@ -128,7 +128,8 @@ func _physics_process(delta: float) -> void:
 	if player.in_state([
 			Player.State.NONE,
 			Player.State.BRUSH_SWING,
-			Player.State.HEALING
+			Player.State.HEALING,
+			Player.State.DAMAGED
 	]):
 		player.move_and_slide()
 	
@@ -222,3 +223,13 @@ func early_release() -> void:
 	if can_early_jump_release and player.velocity.y < 0:
 		player.velocity.y *= early_jump_release_multiplier
 		can_early_jump_release = false
+	
+func _on_player_hitbox_player_hit(knockback: Vector2) -> void:
+	player.state = Player.State.DAMAGED
+	print("damaged")
+	player.velocity.x = knockback.x
+	player.velocity.y = -1200
+	
+	await get_tree().create_timer(0.5).timeout
+	print("undamaged")
+	player.state = Player.State.NONE
