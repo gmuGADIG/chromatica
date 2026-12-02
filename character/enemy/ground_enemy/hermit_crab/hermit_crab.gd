@@ -62,6 +62,7 @@ func _ready() -> void:
 		printerr("Missing hitbox reference")
 	assert(hitbox is SpecialEnemyHitbox, "Scorpion depends on a special enemy hitbox to function")
 	
+	claw_hurtbox.knockback_force = knockback_force
 	claw_hurtbox.disable()
 	health_component.health_lost.connect(_on_health_lost)
 

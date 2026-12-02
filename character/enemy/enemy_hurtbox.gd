@@ -12,6 +12,7 @@ class_name EnemyHurtbox
 signal hit_player
 
 var _cooldown : float = 0.0
+var knockback_force : float
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
@@ -35,16 +36,23 @@ func disable() -> void:
 
 
 ## Damages the player if [param area] is the player's hitbox. Returns true if it was.
-static func try_damage_player(area: Area2D, amount: int, color: Paint.Hue) -> bool:
+func try_damage_player(area: Area2D, amount: int, color: Paint.Hue) -> bool:
 	# Areas on the same layer as the PlayerHitbox (other enemies' hitboxes, etc.)
 	# also show up, so only accept ones that belong to the Player.
 	if not (area is PlayerHitbox):
 		return false
-		
+
+	
+	var player_hitbox := area as PlayerHitbox
+
+	var pos := self.global_position
+	var dir_to_player_hitbox := pos.direction_to(player_hitbox.global_position)
+	dir_to_player_hitbox.y = 0
+	dir_to_player_hitbox = dir_to_player_hitbox.normalized()
+
 	# Type safety
-	var player_hitbox = area as PlayerHitbox
-		
-	var info := DamageInfo.new(amount, color)
+	var info := DamageInfo.new(amount, color, knockback_force, dir_to_player_hitbox)
+
 	
 	# More method call type safety
 	player_hitbox.hit(info)
