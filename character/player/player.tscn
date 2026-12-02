@@ -197,6 +197,7 @@ cooldown_timer = NodePath("RangedAttackTimer")
 metadata/_custom_type_script = "uid://b2hybtygkkyei"
 
 [node name="RangedAttackTimer" type="Timer" parent="Attacks/RangedAttack" unique_id=1352075016]
+one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667189588]
 position = Vector2(0, -120)
