@@ -64,7 +64,6 @@ func _generate_world_cache() -> void:
 @export var world_cache : WorldCache
 
 var current_room_iid : String
-		
 
 var loaded_rooms : Dictionary[String,LDTKLevel]
 
@@ -87,7 +86,7 @@ func _process(delta: float) -> void:
 		return
 	
 	if not in_room_bounds(current_room_iid,player.global_position):
-		set_current_room(locate_room(player.global_position,false))
+		set_current_room(locate_room(player.global_position,true))
 
 func get_current_room() -> LDTKLevel:
 	return loaded_rooms[current_room_iid]
@@ -161,6 +160,7 @@ func locate_room(pos : Vector2, include_unloaded : bool) -> String:
 			world_cache.room_data.keys() if include_unloaded
 			else loaded_rooms.keys()
 	)
+	print(iid_list)
 	for iid : String in iid_list:
 		var room_data : RoomData = world_cache.room_data[iid]
 		if pos.x < room_data.world_position.x:
@@ -173,6 +173,7 @@ func locate_room(pos : Vector2, include_unloaded : bool) -> String:
 			continue
 		
 		return iid
+	printerr("Unable to find room")
 	return ""
 
 

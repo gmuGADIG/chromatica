@@ -11,8 +11,8 @@
 	"identifier": "RedDomain_Level13",
 	"iid": "ff855cd0-bde0-11f1-b386-0740919c1070",
 	"uid": 36022,
-	"worldX": -3084,
-	"worldY": -7692,
+	"worldX": -3072,
+	"worldY": -7680,
 	"worldDepth": 0,
 	"pxWid": 3072,
 	"pxHei": 1792,
@@ -115,5 +115,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [ { "levelIid": "ec830b00-bde0-11f1-a212-f922df620046", "dir": "s" }, { "levelIid": "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "dir": "e" }, { "levelIid": "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "dir": "se" } ]
+	"__neighbours": [ { "levelIid": "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "dir": "o" }, { "levelIid": "ec830b00-bde0-11f1-a212-f922df620046", "dir": "s" }, { "levelIid": "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "dir": "e" } ]
 }

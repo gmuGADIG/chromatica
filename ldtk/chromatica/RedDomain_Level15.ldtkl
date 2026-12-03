@@ -150,5 +150,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [ { "levelIid": "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "dir": "w" }, { "levelIid": "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "dir": "sw" }, { "levelIid": "fac36b60-bde0-11f1-a212-511e37ea5bef", "dir": "s" } ]
+	"__neighbours": [ { "levelIid": "01143a30-bde0-11f1-b386-6b33d9fc9d8f", "dir": "o" }, { "levelIid": "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "dir": "sw" }, { "levelIid": "fac36b60-bde0-11f1-a212-511e37ea5bef", "dir": "s" } ]
 }

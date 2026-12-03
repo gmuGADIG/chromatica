@@ -96,7 +96,6 @@ func _physics_process(delta: float) -> void:
 			])
 			or Dialogue.is_playing()
 	)
-	print(lock_input)
 	if not player.is_on_floor():
 		apply_gravity(delta)
 	

@@ -1457,5 +1457,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": []
+	"__neighbours": [{ "levelIid": "e1e1cf70-bde0-11f1-a54d-fb7c9bac9ed3", "dir": "e" }]
 }

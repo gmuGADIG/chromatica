@@ -1469,10 +1469,10 @@
 		}
 	],
 	"__neighbours": [
-		{ "levelIid": "8e3f9d50-bde0-11f1-a4cf-f1c2bcb4137e", "dir": "w" },
 		{ "levelIid": "7df0ca60-bde0-11f1-98fd-d9d98f62500a", "dir": "s" },
 		{ "levelIid": "96906ff0-bde0-11f1-8c95-1b705fa4d689", "dir": "e" },
 		{ "levelIid": "0422f9d0-96d0-11f1-a239-d7fe97153aa0", "dir": "n" },
-		{ "levelIid": "394a8610-96d0-11f1-93be-9b3cf3013799", "dir": "n" }
+		{ "levelIid": "394a8610-96d0-11f1-93be-9b3cf3013799", "dir": "n" },
+		{ "levelIid": "8e3f9d50-bde0-11f1-a4cf-f1c2bcb4137e", "dir": "w" }
 	]
 }

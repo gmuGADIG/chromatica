@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
+region_folder_name = "TestWorld"
 
 [node name="Npc" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
 position = Vector2(2824, 2720)
