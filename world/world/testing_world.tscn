@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c6ob4a5w3riaf" path="res://pickup/paint_bucket/paint_bucket.tscn" id="8_wnpta"]
 [ext_resource type="Resource" uid="uid://b4qyqurveaq42" path="res://character/npc/npcs/sorceress/sorceress.tres" id="11_j328r"]
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
+[ext_resource type="PackedScene" uid="uid://crg1307tdbg2f" path="res://character/enemy/ground_enemy/phalanx_bees/phalanx_bees.tscn" id="13_m6qex"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 
@@ -54,3 +55,6 @@ position = Vector2(7144, 2560)
 
 [node name="HermitCrab" parent="." index="11" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
 position = Vector2(1576, 2816)
+
+[node name="PhalanxBees" parent="." index="20" unique_id=2006609887 instance=ExtResource("13_m6qex")]
+position = Vector2(508, 2816)
