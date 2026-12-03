@@ -15,6 +15,8 @@ func hit(damage_info : DamageInfo) -> void:
 		return
 	health_component.hurt(damage_info.damage)
 	invuln_component.activate()
+	hitstop(0.2) # Change the value in change time for hitstop
+	# TODO Implement particles to show damage effect
 	player_hit.emit(damage_info.knockback_direction * damage_info.knockback_force)
 
 func can_take_damage() -> bool:
@@ -25,3 +27,9 @@ func can_take_damage() -> bool:
 		invuln_component.activate(paintguard_component.granted_invuln_time)
 		return false
 	return true
+
+# Hitstop Implementation: Creates a timer for the game to implement hitstop
+func hitstop(seconds : float) -> void:
+	Engine.time_scale = 0.0
+	await get_tree().create_timer(seconds, true, false, true).timeout
+	Engine.time_scale = 1.0
