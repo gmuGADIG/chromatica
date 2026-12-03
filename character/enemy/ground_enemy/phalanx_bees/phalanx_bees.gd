@@ -40,7 +40,7 @@ var state : State = State.PATROL:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	super()
+	super._ready()
 	health_component.health_lost.connect(_on_take_damage)
 	colorable_component.combo_triggered.connect(on_combo)
 	##back_player_ray.target_position.x = -facing_dir * player_sight_distance

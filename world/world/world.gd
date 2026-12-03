@@ -69,6 +69,10 @@ var current_room_iid : String
 var loaded_rooms : Dictionary[String,LDTKLevel]
 
 func _ready() -> void:
+	if (player == null):
+		RestStop.playerRespawnPosition = Vector2(0, 0)
+	else:
+		RestStop.playerRespawnPosition = player.global_position
 	world_cache = load("res://world/world/world_cache.tres")
 	print("WORLD CACHE ",world_cache)
 	if Engine.is_editor_hint():

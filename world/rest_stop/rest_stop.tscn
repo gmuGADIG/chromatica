@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://u4xv0275eln"]
+
+[ext_resource type="Script" uid="uid://d5o1aujyoon8" path="res://world/rest_stop/rest_stop.gd" id="1_je1i4"]
+[ext_resource type="Texture2D" uid="uid://ql8sliuic14y" path="res://temp/temp_art/color.png" id="2_tgggv"]
+[ext_resource type="Script" uid="uid://c2l65ubmkg4h5" path="res://world/interactable/interactable_component.gd" id="3_ciorj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvlh5"]
+size = Vector2(798, 800)
+
+[node name="RestStop" type="Node2D" unique_id=617577949]
+script = ExtResource("1_je1i4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=800097556]
+texture = ExtResource("2_tgggv")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1895277798]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_ciorj")
+metadata/_custom_type_script = "uid://c2l65ubmkg4h5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1990688833]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_qvlh5")
