@@ -51,7 +51,62 @@
 			"seed": 1229108,
 			"overrideTilesetUid": null,
 			"gridTiles": [],
-			"entityInstances": []
+			"entityInstances": [
+				{
+					"__identifier": "HermitCrab",
+					"__grid": [112,174],
+					"__pivot": [0.5,1],
+					"__tags": ["Enemy"],
+					"__tile": null,
+					"__smartColor": "#BE4A2F",
+					"iid": "71f5e2a0-e4f0-11f1-8523-eff822c0e3f1",
+					"width": 128,
+					"height": 128,
+					"defUid": 17,
+					"px": [1800,2800],
+					"fieldInstances": [{ "__identifier": "Enemy", "__type": "LocalEnum.Enemy", "__value": "HermitCrab", "__tile": null, "defUid": 26, "realEditorValues": [] }],
+					"__worldX": 1800,
+					"__worldY": 2800
+				},
+				{
+					"__identifier": "Enemy",
+					"__grid": [84,170],
+					"__pivot": [0.5,1],
+					"__tags": ["Enemy"],
+					"__tile": null,
+					"__smartColor": "#E43B44",
+					"iid": "5fc28b40-e4f0-11f1-8523-d11004ac9158",
+					"width": 128,
+					"height": 128,
+					"defUid": 38,
+					"px": [1352,2736],
+					"fieldInstances": [{ "__identifier": "Enemy", "__type": "LocalEnum.Enemy", "__value": "CarpenterBee", "__tile": null, "defUid": 39, "realEditorValues": [{
+						"id": "V_String",
+						"params": ["CarpenterBee"]
+					}] }],
+					"__worldX": 1352,
+					"__worldY": 2736
+				},
+				{
+					"__identifier": "Enemy",
+					"__grid": [145,164],
+					"__pivot": [0.5,1],
+					"__tags": ["Enemy"],
+					"__tile": null,
+					"__smartColor": "#E43B44",
+					"iid": "630a6340-e4f0-11f1-8523-65009377e8a0",
+					"width": 128,
+					"height": 128,
+					"defUid": 38,
+					"px": [2328,2640],
+					"fieldInstances": [{ "__identifier": "Enemy", "__type": "LocalEnum.Enemy", "__value": "Lizard", "__tile": null, "defUid": 39, "realEditorValues": [{
+						"id": "V_String",
+						"params": ["Lizard"]
+					}] }],
+					"__worldX": 2328,
+					"__worldY": 2640
+				}
+			]
 		},
 		{
 			"__identifier": "Walls",
