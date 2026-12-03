@@ -5,6 +5,8 @@ class_name PlayerHitbox
 @export var invuln_component : InvulnComponent
 @export var paintguard_component : PaintGuardComponent
 
+@onready var hit_particles : CPUParticles2D = $CPUParticles2D
+
 signal player_hit(knockback: Vector2)
 
 # Handles the player taking damage
@@ -15,8 +17,14 @@ func hit(damage_info : DamageInfo) -> void:
 		return
 	health_component.hurt(damage_info.damage)
 	invuln_component.activate()
+	
+	# Time effect for damage
 	hitstop(0.2) # Change the value in change time for hitstop
-	# TODO Implement particles to show damage effect
+	
+	# Particle effect for damage
+	hit_particles.emitting = true
+	hit_particles.restart()
+	
 	player_hit.emit(damage_info.knockback_direction * damage_info.knockback_force)
 
 func can_take_damage() -> bool:
