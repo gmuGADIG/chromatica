@@ -11,7 +11,7 @@
 	"iid": "0d8dd960-96d0-11f1-8ae1-b1521fc80acf",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 56013,
+	"nextUid": 56015,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": null,
@@ -1853,7 +1853,7 @@
 				"externalRelPath": "chromatica/Enemy_Encounter_A1.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "dir": "n" }, { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "e" }, { "levelIid": "02f160d0-bde0-11f1-9542-d94065251b57", "dir": "w" } ]
+				"__neighbours": [ { "levelIid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "dir": "n" }, { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "e" } ]
 			},
 			{
 				"identifier": "Save_Station_A_2",
@@ -1945,7 +1945,7 @@
 				"externalRelPath": "chromatica/B_1.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "n" }, { "levelIid": "3f18b460-bde0-11f1-9542-1556e27b420b", "dir": "e" }, { "levelIid": "02f160d0-bde0-11f1-9542-d94065251b57", "dir": "w" } ]
+				"__neighbours": [ { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "n" }, { "levelIid": "3f18b460-bde0-11f1-9542-1556e27b420b", "dir": "e" } ]
 			},
 			{
 				"identifier": "B_3",
@@ -2043,8 +2043,8 @@
 				"identifier": "Gate_Stand_In",
 				"iid": "02f160d0-bde0-11f1-9542-d94065251b57",
 				"uid": 56011,
-				"worldX": -3840,
-				"worldY": -3712,
+				"worldX": -3968,
+				"worldY": -2944,
 				"worldDepth": 0,
 				"pxWid": 3840,
 				"pxHei": 3968,
@@ -2060,7 +2060,30 @@
 				"externalRelPath": "chromatica/Gate_Stand_In.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "95217330-bde0-11f1-aa76-9d59260e0377", "dir": "e" }, { "levelIid": "3496f490-bde0-11f1-9542-61b65b881075", "dir": "e" } ]
+				"__neighbours": []
+			},
+			{
+				"identifier": "Connection_To_Red",
+				"iid": "ae0bf820-e4f0-11f1-823f-b58a315df28d",
+				"uid": 56014,
+				"worldX": -13824,
+				"worldY": -20736,
+				"worldDepth": 0,
+				"pxWid": 11136,
+				"pxHei": 1920,
+				"__bgColor": "#696A79",
+				"bgColor": null,
+				"useAutoIdentifier": false,
+				"bgRelPath": null,
+				"bgPos": null,
+				"bgPivotX": 0.5,
+				"bgPivotY": 0.5,
+				"__smartColor": "#ADADB5",
+				"__bgPos": null,
+				"externalRelPath": "chromatica/Connection_To_Red.ldtkl",
+				"fieldInstances": [],
+				"layerInstances": null,
+				"__neighbours": []
 			}
 		] }
 	],

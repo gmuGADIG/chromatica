@@ -11,8 +11,8 @@
 	"identifier": "Gate_Stand_In",
 	"iid": "02f160d0-bde0-11f1-9542-d94065251b57",
 	"uid": 56011,
-	"worldX": -3840,
-	"worldY": -3712,
+	"worldX": -3968,
+	"worldY": -2944,
 	"worldDepth": 0,
 	"pxWid": 3840,
 	"pxHei": 3968,
@@ -107,5 +107,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [ { "levelIid": "95217330-bde0-11f1-aa76-9d59260e0377", "dir": "e" }, { "levelIid": "3496f490-bde0-11f1-9542-61b65b881075", "dir": "e" } ]
+	"__neighbours": []
 }
