@@ -344,6 +344,9 @@ player_paint_selector = NodePath("../../../ColorSelectionComponent")
 [node name="PlayerHealthUI" parent="CanvasLayer/Hud" index="1" unique_id=1286990881 node_paths=PackedStringArray("player_health")]
 player_health = NodePath("../../../PlayerHealthComponent")
 
+[node name="PauseMenu" parent="CanvasLayer/Hud" index="2" unique_id=2066635479 node_paths=PackedStringArray("player")]
+player = NodePath("../../..")
+
 [connection signal="player_hit" from="PlayerHitbox" to="PlayerMovement" method="_on_player_hitbox_player_hit"]
 
 [editable path="PlayerHitbox"]
