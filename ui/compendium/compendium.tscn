@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://o6dy6rguwods" path="res://character/npc/npcs/beebo/beebo_portrait.png" id="6_vu6vm"]
 
 [node name="Compendium" type="Control" unique_id=1976954293]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

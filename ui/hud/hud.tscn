@@ -3,9 +3,10 @@
 [ext_resource type="Theme" uid="uid://1de4owo4vojh" path="res://ui/chromatica_theme.tres" id="1_w75iv"]
 [ext_resource type="Script" uid="uid://d0yf6g6egcckk" path="res://ui/hud/hud.gd" id="1_xmswo"]
 [ext_resource type="Script" uid="uid://bauu0mwqrhyw8" path="res://ui/hud/player_health_ui.gd" id="2_e0nub"]
+[ext_resource type="Script" uid="uid://conuinh3o74qv" path="res://ui/hud/player_color_ui.gd" id="3_imuuq"]
 [ext_resource type="PackedScene" uid="uid://cbmwi8rfvkird" path="res://ui/pause_menu/pause_menu.tscn" id="4_w75iv"]
 [ext_resource type="PackedScene" uid="uid://qrortl6lrlps" path="res://ui/progression_pickup/progression_pickup.tscn" id="5_imuuq"]
-[ext_resource type="Script" uid="uid://conuinh3o74qv" path="res://ui/hud/player_color_ui.gd" id="3_imuuq"]
+[ext_resource type="PackedScene" uid="uid://fg8c4ajcdqt6" path="res://ui/compendium/compendium.tscn" id="7_o2lis"]
 
 [sub_resource type="Gradient" id="Gradient_w75iv"]
 offsets = PackedFloat32Array(0.5950704, 0.6619718)
@@ -53,9 +54,28 @@ value = 6.0
 show_percentage = false
 script = ExtResource("2_e0nub")
 
-[node name="PauseMenu" parent="." unique_id=2066635479 instance=ExtResource("4_w75iv")]
+[node name="PauseMenu" parent="." unique_id=2066635479 node_paths=PackedStringArray("compendium") instance=ExtResource("4_w75iv")]
 layout_mode = 1
+compendium = NodePath("../Compendium")
 
 [node name="ProgressionPickup" parent="." unique_id=1851202812 instance=ExtResource("5_imuuq")]
 visible = false
 layout_mode = 1
+
+[node name="Compendium" parent="." unique_id=1976954293 instance=ExtResource("7_o2lis")]
+visible = false
+layout_mode = 1
+
+[node name="CompendiumButton" type="Button" parent="." unique_id=1089885119]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 8.0
+offset_right = -11.0
+offset_bottom = 39.0
+grow_horizontal = 0
+focus_mode = 0
+text = "Compendium"
