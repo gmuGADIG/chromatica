@@ -64,7 +64,7 @@ var last_horizontal_direction : float = 1.0
 
 func _input(event: InputEvent) -> void:
 
-	if not player.in_state([ Player.State.NONE, Player.State.BRUSH_SWING, Player.State.DEAD]):
+	if not player.in_state([ Player.State.NONE, Player.State.BRUSH_SWING]):
 		return
 
 	##Jump Inputs
