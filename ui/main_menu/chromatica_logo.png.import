@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8vgsirpig6ms"
-path="res://.godot/imported/ChromaticaMainMenueBackGround.png-7e3eeb20c10b34a25cf9e1300cbbfe56.ctex"
+uid="uid://csuik853iuqxg"
+path="res://.godot/imported/chromatica_logo.png-41c50001b94088c7c514656d195f90c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/main_menu/ChromaticaMainMenueBackGround.png"
-dest_files=["res://.godot/imported/ChromaticaMainMenueBackGround.png-7e3eeb20c10b34a25cf9e1300cbbfe56.ctex"]
+source_file="res://ui/main_menu/chromatica_logo.png"
+dest_files=["res://.godot/imported/chromatica_logo.png-41c50001b94088c7c514656d195f90c1.ctex"]
 
 [params]
 
