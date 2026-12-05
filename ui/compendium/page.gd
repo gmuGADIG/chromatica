@@ -6,15 +6,6 @@ func _ready() -> void:
 	$Label.text = str(pageNumber)
 	if(pageNumber % 2 == 0):
 		position.x += 800
-	
-	
-		
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 
 func _on_compendium_page_turned(right_page: Variant) -> void:
 	print(right_page)
