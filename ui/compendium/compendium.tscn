@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://fg8c4ajcdqt6"]
+
+[ext_resource type="Script" uid="uid://oaqqko1kb15u" path="res://ui/compendium/compendium.gd" id="1_dvrt0"]
+[ext_resource type="Texture2D" uid="uid://ljssfsbrbpjx" path="res://temp/temp_art/ui/settings/blank_settings.png" id="1_n0f1k"]
+[ext_resource type="PackedScene" uid="uid://b5oiheadvvs60" path="res://ui/compendium/page.tscn" id="2_ygun1"]
+[ext_resource type="Texture2D" uid="uid://cre84o42wmevo" path="res://temp/temp_art/thesun.png" id="3_l8yo1"]
+[ext_resource type="Texture2D" uid="uid://ql8sliuic14y" path="res://temp/temp_art/color.png" id="4_pugqa"]
+[ext_resource type="Texture2D" uid="uid://bmyp3st6hqen5" path="res://character/npc/npcs/farmer/farmer_Portrait.png" id="5_gbnsl"]
+[ext_resource type="Texture2D" uid="uid://o6dy6rguwods" path="res://character/npc/npcs/beebo/beebo_portrait.png" id="6_vu6vm"]
+
+[node name="Compendium" type="Control" unique_id=1976954293]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dvrt0")
+
+[node name="LeftPageTex" type="TextureRect" parent="." unique_id=609714486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 493.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_n0f1k")
+
+[node name="RightPageTex" type="TextureRect" parent="." unique_id=1736276072]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -529.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_n0f1k")
+
+[node name="Page1" parent="." unique_id=1066997041 instance=ExtResource("2_ygun1")]
+layout_mode = 1
+
+[node name="Actions" type="Label" parent="Page1" unique_id=1060975135]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 200.0
+offset_right = 258.0
+offset_bottom = 353.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Health
+Restore
+Attack Speed
+Bucket Healing
+Bucket Slots
+Parry"
+
+[node name="Page2" parent="." unique_id=462112411 instance=ExtResource("2_ygun1")]
+layout_mode = 1
+pageNumber = 2
+
+[node name="HPBar" type="TextureRect" parent="Page2" unique_id=1114259629]
+layout_mode = 0
+offset_left = -71.0
+offset_top = 123.0
+offset_right = 729.0
+offset_bottom = 923.0
+scale = Vector2(0.3, 0.1)
+texture = ExtResource("4_pugqa")
+
+[node name="HPLabel" type="Label" parent="Page2" unique_id=678268476]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 150.0
+offset_right = -49.0
+offset_bottom = 173.0
+text = "Current HP:"
+
+[node name="Page3" parent="." unique_id=1044160370 instance=ExtResource("2_ygun1")]
+visible = false
+layout_mode = 1
+pageNumber = 3
+
+[node name="Colors" type="Label" parent="Page3" unique_id=1436562350]
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 0
+offset_left = 132.0
+offset_top = 185.0
+offset_right = 190.0
+offset_bottom = 338.0
+text = "Red
+Orange
+Yellow
+Green
+Blue
+Purple"
+autowrap_mode = 3
+
+[node name="Page4" parent="." unique_id=801869646 instance=ExtResource("2_ygun1")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+pageNumber = 4
+
+[node name="SamplePortrait" type="TextureRect" parent="Page4" unique_id=1709645026]
+layout_mode = 0
+offset_left = -193.0
+offset_top = 124.0
+offset_right = 607.0
+offset_bottom = 924.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_gbnsl")
+
+[node name="Page5" parent="." unique_id=543278369 instance=ExtResource("2_ygun1")]
+visible = false
+layout_mode = 1
+pageNumber = 5
+
+[node name="Lore" type="Label" parent="Page5" unique_id=1303616932]
+custom_maximum_size = Vector2(250, 400)
+layout_mode = 0
+offset_left = 139.0
+offset_top = 98.0
+offset_right = 389.0
+offset_bottom = 485.0
+text = "This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. This is lore. It is long. It utilizies repitition. It is over..."
+autowrap_mode = 3
+
+[node name="Page6" parent="." unique_id=515191135 instance=ExtResource("2_ygun1")]
+visible = false
+layout_mode = 1
+pageNumber = 6
+
+[node name="SamplePortrait2" type="TextureRect" parent="Page6" unique_id=645168615]
+layout_mode = 0
+offset_left = -103.0
+offset_top = 123.0
+offset_right = 697.0
+offset_bottom = 923.0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_vu6vm")
+
+[node name="LeftButton" type="Button" parent="." unique_id=1569251613]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 141.0
+offset_top = -195.0
+offset_right = 324.0
+offset_bottom = -42.0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("3_l8yo1")
+
+[node name="RightButton" type="Button" parent="." unique_id=911382615]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -351.0
+offset_top = -195.0
+offset_right = -168.0
+offset_bottom = -42.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("3_l8yo1")
+
+[connection signal="page_turned" from="." to="Page1" method="_on_compendium_page_turned"]
+[connection signal="page_turned" from="." to="Page2" method="_on_compendium_page_turned"]
+[connection signal="page_turned" from="." to="Page3" method="_on_compendium_page_turned"]
+[connection signal="page_turned" from="." to="Page4" method="_on_compendium_page_turned"]
+[connection signal="page_turned" from="." to="Page5" method="_on_compendium_page_turned"]
+[connection signal="page_turned" from="." to="Page6" method="_on_compendium_page_turned"]
+[connection signal="pressed" from="LeftButton" to="." method="_on_left_button_pressed"]
+[connection signal="pressed" from="RightButton" to="." method="_on_right_button_pressed"]
