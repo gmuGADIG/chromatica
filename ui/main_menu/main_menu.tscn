@@ -23,12 +23,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 596.0
-offset_bottom = 595.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.2, 1.2)
 texture = ExtResource("2_6mijq")
+expand_mode = 3
+stretch_mode = 4
 
 [node name="PaintPallete" type="TextureRect" parent="." unique_id=314053676]
 visible = false
@@ -46,16 +45,15 @@ texture = ExtResource("3_6mijq")
 
 [node name="Logo" type="TextureRect" parent="." unique_id=30691174]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.51600003
-anchor_right = 0.51600003
-offset_left = 693.568
-offset_top = 38.0
-offset_right = 1625.568
-offset_bottom = 565.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -424.0
+offset_bottom = 255.0
 grow_horizontal = 0
 texture = ExtResource("4_w2r0d")
 expand_mode = 1
+stretch_mode = 4
 
 [node name="Label" type="Label" parent="Logo" unique_id=860602413]
 visible = false
@@ -77,10 +75,10 @@ text = "chromatica wow"
 [node name="QuitButton" type="TextureButton" parent="." unique_id=675570858]
 self_modulate = Color(0.42876408, 0, 0.12662205, 1)
 layout_mode = 0
-offset_left = 27.000002
-offset_top = 532.99994
-offset_right = 283.0
-offset_bottom = 757.0
+offset_left = 42.0
+offset_top = 471.99994
+offset_right = 298.0
+offset_bottom = 696.0
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("5_6mijq")
 
@@ -103,10 +101,10 @@ text = "Quit"
 [node name="SettingsButton" type="TextureButton" parent="." unique_id=207367727]
 self_modulate = Color(0.33727396, 0.16946262, 0.029991377, 1)
 layout_mode = 0
-offset_left = 15.0
-offset_top = 235.00003
-offset_right = 271.0
-offset_bottom = 459.00003
+offset_left = 30.0
+offset_top = 174.00005
+offset_right = 286.0
+offset_bottom = 398.00006
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("5_6mijq")
 
@@ -129,10 +127,10 @@ text = "Settings"
 [node name="CreditsButton" type="TextureButton" parent="." unique_id=2135999206]
 self_modulate = Color(3.1670035e-05, 0.30606514, 0.8607712, 1)
 layout_mode = 0
-offset_left = 158.0
-offset_top = 367.0
-offset_right = 414.0
-offset_bottom = 591.0
+offset_left = 173.0
+offset_top = 306.0
+offset_right = 429.0
+offset_bottom = 530.0
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("5_6mijq")
 
@@ -155,10 +153,10 @@ text = "Credits"
 [node name="StartButton" type="TextureButton" parent="." unique_id=1269426287]
 self_modulate = Color(0.22, 0.22, 0.22, 1)
 layout_mode = 0
-offset_left = 156.00002
-offset_top = 61.999992
-offset_right = 412.0
-offset_bottom = 286.0
+offset_left = 171.00002
+offset_top = 1.0000038
+offset_right = 427.0
+offset_bottom = 225.0
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("5_6mijq")
 

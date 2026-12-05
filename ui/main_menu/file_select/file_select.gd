@@ -4,7 +4,7 @@ class_name FileSelect
 signal closed
 
 func open() -> void:
-	$HBoxContainer/Start.grab_focus()
+	$Panel/HBoxContainer/Start.grab_focus()
 	show()
 
 func _on_button_back_pressed() -> void:
