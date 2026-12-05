@@ -3,6 +3,8 @@ extends Control
 @export var settings_menu: SettingsMenu
 @export var pause_panel: Control
 
+@export var player: Player
+
 func _ready() -> void:
 	settings_menu.hide()
 	pause_panel.hide()
@@ -11,6 +13,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
+		if player.state == Player.State.DEAD:
+			return
+		
 		# Hitting pause on the pause screen should unpause, of course
 		if pause_panel.visible:
 			unpause()
