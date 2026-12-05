@@ -29,153 +29,6 @@ texture = ExtResource("2_6mijq")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="PaintPallete" type="TextureRect" parent="." unique_id=314053676]
-visible = false
-self_modulate = Color(0.91, 0.778505, 0.44590002, 1)
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_left = -552.0
-offset_top = -592.0
-offset_right = 696.0
-offset_bottom = -114.0
-grow_vertical = 2
-scale = Vector2(0.75, 2)
-texture = ExtResource("3_6mijq")
-
-[node name="Logo" type="TextureRect" parent="." unique_id=30691174]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -424.0
-offset_bottom = 255.0
-grow_horizontal = 0
-texture = ExtResource("4_w2r0d")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="Logo" unique_id=860602413]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -263.50006
-offset_top = 294.5
-offset_right = -135.50006
-offset_bottom = 317.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(5.3761806, 5.3761806)
-text = "chromatica wow"
-
-[node name="QuitButton" type="TextureButton" parent="." unique_id=675570858]
-self_modulate = Color(0.42876408, 0, 0.12662205, 1)
-layout_mode = 0
-offset_left = 42.0
-offset_top = 471.99994
-offset_right = 298.0
-offset_bottom = 696.0
-scale = Vector2(0.8, 0.8)
-texture_normal = ExtResource("5_6mijq")
-
-[node name="Label" type="Label" parent="QuitButton" unique_id=2129745385]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-text = "Quit"
-
-[node name="SettingsButton" type="TextureButton" parent="." unique_id=207367727]
-self_modulate = Color(0.33727396, 0.16946262, 0.029991377, 1)
-layout_mode = 0
-offset_left = 30.0
-offset_top = 174.00005
-offset_right = 286.0
-offset_bottom = 398.00006
-scale = Vector2(0.8, 0.8)
-texture_normal = ExtResource("5_6mijq")
-
-[node name="Label" type="Label" parent="SettingsButton" unique_id=382411875]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-text = "Settings"
-
-[node name="CreditsButton" type="TextureButton" parent="." unique_id=2135999206]
-self_modulate = Color(3.1670035e-05, 0.30606514, 0.8607712, 1)
-layout_mode = 0
-offset_left = 173.0
-offset_top = 306.0
-offset_right = 429.0
-offset_bottom = 530.0
-scale = Vector2(0.8, 0.8)
-texture_normal = ExtResource("5_6mijq")
-
-[node name="Label" type="Label" parent="CreditsButton" unique_id=1821483877]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-text = "Credits"
-
-[node name="StartButton" type="TextureButton" parent="." unique_id=1269426287]
-self_modulate = Color(0.22, 0.22, 0.22, 1)
-layout_mode = 0
-offset_left = 171.00002
-offset_top = 1.0000038
-offset_right = 427.0
-offset_bottom = 225.0
-scale = Vector2(0.8, 0.8)
-texture_normal = ExtResource("5_6mijq")
-
-[node name="Label" type="Label" parent="StartButton" unique_id=1095136807]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-text = "Start"
-
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=1972150704]
 layout_mode = 1
 anchors_preset = 8
@@ -224,12 +77,147 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="QuitButton" to="." method="_on_button_main_quit_pressed"]
-[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CreditsButton" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="StartButton" to="." method="_on_button_main_start_pressed"]
+[node name="TitleScreen" type="Control" parent="." unique_id=1269604426]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PaintPallete" type="TextureRect" parent="TitleScreen" unique_id=314053676]
+self_modulate = Color(0.91, 0.778505, 0.44590002, 1)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -552.0
+offset_top = -592.0
+offset_right = 696.0
+offset_bottom = 494.0
+grow_vertical = 2
+scale = Vector2(0.75, 2)
+texture = ExtResource("3_6mijq")
+
+[node name="Logo" type="TextureRect" parent="TitleScreen" unique_id=30691174]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 688.0
+offset_right = 1112.0
+offset_bottom = 255.0
+grow_horizontal = 0
+texture = ExtResource("4_w2r0d")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="StartButton" type="TextureButton" parent="TitleScreen" unique_id=1269426287]
+self_modulate = Color(0.22, 0.22, 0.22, 1)
+layout_mode = 0
+offset_left = 171.00002
+offset_top = 1.0000038
+offset_right = 427.0
+offset_bottom = 225.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("5_6mijq")
+
+[node name="Label" type="Label" parent="TitleScreen/StartButton" unique_id=1095136807]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+text = "Start"
+
+[node name="CreditsButton" type="TextureButton" parent="TitleScreen" unique_id=2135999206]
+self_modulate = Color(3.1670035e-05, 0.30606514, 0.8607712, 1)
+layout_mode = 0
+offset_left = 173.0
+offset_top = 306.0
+offset_right = 429.0
+offset_bottom = 530.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("5_6mijq")
+
+[node name="Label" type="Label" parent="TitleScreen/CreditsButton" unique_id=1821483877]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+text = "Credits"
+
+[node name="SettingsButton" type="TextureButton" parent="TitleScreen" unique_id=207367727]
+self_modulate = Color(0.33727396, 0.16946262, 0.029991377, 1)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 174.00005
+offset_right = 286.0
+offset_bottom = 398.00006
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("5_6mijq")
+
+[node name="Label" type="Label" parent="TitleScreen/SettingsButton" unique_id=382411875]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+text = "Settings"
+
+[node name="QuitButton" type="TextureButton" parent="TitleScreen" unique_id=675570858]
+self_modulate = Color(0.42876408, 0, 0.12662205, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 471.99994
+offset_right = 298.0
+offset_bottom = 696.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("5_6mijq")
+
+[node name="Label" type="Label" parent="TitleScreen/QuitButton" unique_id=2129745385]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+text = "Quit"
+
 [connection signal="visibility_changed" from="MainMenu" to="." method="_on_main_menu_visibility_changed"]
 [connection signal="pressed" from="MainMenu/Quit" to="." method="_on_button_main_quit_pressed"]
 [connection signal="pressed" from="MainMenu/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MainMenu/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="MainMenu/Start" to="." method="_on_button_main_start_pressed"]
+[connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_button_main_start_pressed"]
+[connection signal="pressed" from="TitleScreen/CreditsButton" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="TitleScreen/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_button_main_quit_pressed"]

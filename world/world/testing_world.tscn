@@ -17,7 +17,7 @@
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 
 [node name="Garonic" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
-position = Vector2(2824, 2720)
+position = Vector2(3154, 929)
 npc_data = ExtResource("3_hjby2")
 dialogue_csv = "res://systems/dialogue/data/garf.csv"
 
@@ -27,12 +27,12 @@ npc_data = ExtResource("5_p5yow")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
 [node name="Sorceress" parent="." index="4" unique_id=1895689378 instance=ExtResource("2_dthq0")]
-position = Vector2(2242, 2706)
+position = Vector2(3098, 2706)
 npc_data = ExtResource("11_j328r")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
 [node name="Beebo" parent="." index="5" unique_id=290295400 instance=ExtResource("2_dthq0")]
-position = Vector2(3066, 2695)
+position = Vector2(4911, 2695)
 npc_data = ExtResource("5_ltgpm")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
@@ -48,7 +48,7 @@ position = Vector2(3392, 2792)
 position = Vector2(4038, 2818)
 
 [node name="CarpenterBee" parent="." index="9" unique_id=615538230 instance=ExtResource("6_p5yow")]
-position = Vector2(1198, 2394)
+position = Vector2(2305, 2187)
 
 [node name="Lizard" parent="." index="10" unique_id=43181616 instance=ExtResource("2_n61ly")]
 position = Vector2(7144, 2560)
@@ -56,5 +56,5 @@ position = Vector2(7144, 2560)
 [node name="HermitCrab" parent="." index="11" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
 position = Vector2(1576, 2816)
 
-[node name="PhalanxBees" parent="." index="20" unique_id=2006609887 instance=ExtResource("13_m6qex")]
-position = Vector2(508, 2816)
+[node name="PhalanxBees" parent="." index="12" unique_id=2006609887 instance=ExtResource("13_m6qex")]
+position = Vector2(2808, 2816)
