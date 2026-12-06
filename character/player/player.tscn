@@ -31,6 +31,14 @@
 [ext_resource type="Script" uid="uid://cdb35ekubf0cq" path="res://character/player/death/player_death.gd" id="26_ecpu6"]
 [ext_resource type="Script" uid="uid://btvuer81245c0" path="res://ui/screen_vignette/vignette.gd" id="27_4u7af"]
 [ext_resource type="PackedScene" uid="uid://clra6nv8aoo0u" path="res://ui/hud/hud.tscn" id="31_r212m"]
+[ext_resource type="AudioStream" uid="uid://yt1ugvtvfk0f" path="res://audio/sfx/jump.ogg" id="40_jumpsfx"]
+[ext_resource type="AudioStream" uid="uid://b4da086sthv3v" path="res://audio/sfx/pickup_01.mp3" id="41_pickup1"]
+[ext_resource type="AudioStream" uid="uid://b2pjqp2k2fj1o" path="res://audio/sfx/pickup_02.mp3" id="42_pickup2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pickup"]
+streams_count = 2
+stream_0/stream = ExtResource("41_pickup1")
+stream_1/stream = ExtResource("42_pickup2")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r212m"]
 size = Vector2(164, 256)
@@ -218,6 +226,10 @@ one_shot = true
 [node name="CoyoteJumpTimer" type="Timer" parent="PlayerMovement" unique_id=944399741]
 one_shot = true
 
+[node name="JumpSound" type="AudioStreamPlayer" parent="PlayerMovement" unique_id=497838863]
+stream = ExtResource("40_jumpsfx")
+bus = &"SFX"
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1945416757]
 position = Vector2(0, -120)
 scale = Vector2(0.8, 0.8)
@@ -261,6 +273,10 @@ metadata/_custom_type_script = "uid://qsjyr53tj0c1"
 position = Vector2(-2, -119.5)
 shape = SubResource("RectangleShape2D_q3pmv")
 debug_color = Color(0.5186686, 0.54240805, 0.5379915, 0.41960785)
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="PlayerPickupRegion" unique_id=748029989]
+stream = SubResource("AudioStreamRandomizer_pickup")
+bus = &"SFX"
 
 [node name="InvulnComponent" parent="." unique_id=1152976110 node_paths=PackedStringArray("sprite") instance=ExtResource("16_fkbv7")]
 sprite = NodePath("../Sprite2D")

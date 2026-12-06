@@ -206,6 +206,7 @@ func jump() -> bool:
 	coyote_jump_eligible = false
 	coyote_jump_timer.stop()
 	jump_buffer_timer.stop()
+	$JumpSound.play()
 	return true
 
 # Handle walljump.	
@@ -217,6 +218,7 @@ func walljump() -> bool:
 	player.velocity.x = - walljump_velocity.x * last_horizontal_direction #multiply by last horizontal direction to jump away from wall
 	can_early_jump_release = true
 	coyote_walljump_timer.stop()
+	$JumpSound.play()
 	return true
 
 func early_release() -> void:
