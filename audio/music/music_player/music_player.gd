@@ -126,6 +126,9 @@ func seek(position: float) -> void:
 
 	if _in_loop_crossfade:
 		_cancel_crossfades()
+	if _is_transitioning():
+		_transition_tween.kill()
+		_finish_transition()
 
 	var active := _active()
 	if _is_paused:
