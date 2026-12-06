@@ -14,23 +14,23 @@
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
 [ext_resource type="PackedScene" uid="uid://crg1307tdbg2f" path="res://character/enemy/ground_enemy/phalanx_bees/phalanx_bees.tscn" id="13_m6qex"]
 [ext_resource type="PackedScene" uid="uid://c7c1lwr411btx" path="res://audio/music/music_player/play_song_for_scene.tscn" id="20_music"]
-[ext_resource type="Resource" path="res://audio/music/songs/village_theme.tres" id="21_village"]
+[ext_resource type="Resource" uid="uid://bhn45bb05ppfv" path="res://audio/music/songs/village_theme.tres" id="21_village"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 region_folder_name = "TestWorld"
 
 [node name="Garonic" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
-position = Vector2(3154, 929)
+position = Vector2(-1122, 1811)
 npc_data = ExtResource("3_hjby2")
 dialogue_csv = "res://systems/dialogue/data/garf.csv"
 
 [node name="Ren" parent="." index="3" unique_id=1484437760 instance=ExtResource("2_dthq0")]
-position = Vector2(2516, 2704)
+position = Vector2(1207, 2704)
 npc_data = ExtResource("5_p5yow")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
 [node name="Sorceress" parent="." index="4" unique_id=1895689378 instance=ExtResource("2_dthq0")]
-position = Vector2(3098, 2706)
+position = Vector2(2206, 2706)
 npc_data = ExtResource("11_j328r")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
@@ -40,27 +40,45 @@ npc_data = ExtResource("5_ltgpm")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
 [node name="Farmer" parent="." index="6" unique_id=1873880295 instance=ExtResource("2_dthq0")]
-position = Vector2(2036, 2624)
+position = Vector2(2979, 2868)
 npc_data = ExtResource("11_o17l2")
 dialogue_csv = "res://systems/dialogue/data/test_dialogue_cutscene.csv"
 
 [node name="Pickup" parent="." index="7" unique_id=1498291215 instance=ExtResource("8_wnpta")]
-position = Vector2(3392, 2792)
+position = Vector2(2710, 2901)
 
 [node name="WindPlant" parent="." index="8" unique_id=528316572 instance=ExtResource("8_n61ly")]
-position = Vector2(4038, 2818)
+position = Vector2(-296, 2818)
 
 [node name="CarpenterBee" parent="." index="9" unique_id=615538230 instance=ExtResource("6_p5yow")]
-position = Vector2(2305, 2187)
+position = Vector2(8037, 2285)
 
-[node name="Lizard" parent="." index="10" unique_id=43181616 instance=ExtResource("2_n61ly")]
-position = Vector2(7144, 2560)
+[node name="CarpenterBee2" parent="." index="10" unique_id=1156915259 instance=ExtResource("6_p5yow")]
+position = Vector2(13769, 2285)
 
-[node name="HermitCrab" parent="." index="11" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
-position = Vector2(1576, 2816)
+[node name="CarpenterBee3" parent="." index="11" unique_id=2039088602 instance=ExtResource("6_p5yow")]
+position = Vector2(12794, 2285)
 
-[node name="PhalanxBees" parent="." index="12" unique_id=2006609887 instance=ExtResource("13_m6qex")]
-position = Vector2(2808, 2816)
+[node name="CarpenterBee4" parent="." index="12" unique_id=1129248329 instance=ExtResource("6_p5yow")]
+position = Vector2(29837, 98)
 
-[node name="PlaySongForScene" parent="." instance=ExtResource("20_music")]
+[node name="Lizard" parent="." index="13" unique_id=43181616 instance=ExtResource("2_n61ly")]
+position = Vector2(-570, 2816)
+
+[node name="Lizard2" parent="." index="14" unique_id=1107821062 instance=ExtResource("2_n61ly")]
+position = Vector2(15139, 2816)
+
+[node name="HermitCrab" parent="." index="15" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
+position = Vector2(6232, 2816)
+
+[node name="PhalanxBees" parent="." index="16" unique_id=2006609887 instance=ExtResource("13_m6qex")]
+position = Vector2(9172, 2816)
+
+[node name="PhalanxBees2" parent="." index="17" unique_id=1810578490 instance=ExtResource("13_m6qex")]
+position = Vector2(13040, 2816)
+
+[node name="PhalanxBees3" parent="." index="18" unique_id=1720792857 instance=ExtResource("13_m6qex")]
+position = Vector2(11827, 2816)
+
+[node name="PlaySongForScene" parent="." index="19" unique_id=1043582045 instance=ExtResource("20_music")]
 song = ExtResource("21_village")
