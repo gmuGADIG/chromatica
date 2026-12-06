@@ -6,12 +6,19 @@ class_name RoomMusic
 @export var domains: Array[DomainMusic]
 @export var fade_out_time: float = 1.0
 ## before song starts
-@export var silence_time: float = 0.5
+@export var silence_time: float = 0.2
+@export var unlock_stinger: AudioStream
+@export var stinger_fade_time: float = 0.3
 
 var _pending_song: Song
+var _stinger := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
+	_stinger.stream = unlock_stinger
+	_stinger.bus = &"BGM"
+	_stinger.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_stinger)
 	world.room_changed.connect(_enter_room)
 	Progression.unlocked_item.connect(_on_unlock.unbind(1))
 	if world.current_room_iid != "":
@@ -19,6 +26,8 @@ func _ready() -> void:
 
 
 func _enter_room() -> void:
+	if _stinger.playing:
+		return
 	var song := _song_for_room(_current_room_name())
 	if not song or song == _pending_song:
 		return
@@ -36,13 +45,12 @@ func _enter_room() -> void:
 
 
 func _on_unlock() -> void:
-	if _pending_song:
-		_pending_song = null
-		_enter_room()
-		return
-	var song := _song_for_room(_current_room_name())
-	if song and song != MainMusicPlayer.get_current_song():
-		MainMusicPlayer.play_song(song)
+	_pending_song = null
+	if MainMusicPlayer.is_playing():
+		MainMusicPlayer.fade_out(stinger_fade_time)
+	_stinger.play()
+	await _stinger.finished
+	_enter_room()
 
 
 func _current_room_name() -> String:

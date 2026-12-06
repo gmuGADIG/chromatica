@@ -22,6 +22,7 @@
 [ext_resource type="Resource" uid="uid://baqhwsdrdvmo5" path="res://audio/music/songs/yellow_domain_desaturated.tres" id="22_yellow_desaturated"]
 [ext_resource type="Resource" uid="uid://pa25dlhfy8tf" path="res://audio/music/songs/yellow_domain_saturated.tres" id="22_yellow_saturated"]
 [ext_resource type="Script" uid="uid://cses80ngofjr3" path="res://audio/music/room_music/domain_music.gd" id="23_domain"]
+[ext_resource type="AudioStream" uid="uid://cn85koa1qu2yc" path="res://audio/music/stingers/color_unlock_stinger.ogg" id="24_stinger"]
 
 [sub_resource type="Resource" id="DomainMusic_red"]
 script = ExtResource("23_domain")
@@ -109,6 +110,7 @@ script = ExtResource("20_music")
 world = NodePath("..")
 default_song = ExtResource("21_village")
 domains = Array[ExtResource("23_domain")]([SubResource("DomainMusic_red"), SubResource("DomainMusic_yellow"), SubResource("DomainMusic_blue")])
+unlock_stinger = ExtResource("24_stinger")
 
 [node name="PickupProgression" parent="." index="19" unique_id=1752967350 instance=ExtResource("15_7jkkn")]
 modulate = Color(0, 0.4453749, 0.7438017, 1)
