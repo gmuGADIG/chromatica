@@ -126,7 +126,7 @@ func chase(delta : float) -> void:
 		state = State.PATROL
 	
 	if (player_seen):
-		print("Player Seen")
+		#print("Player Seen")
 		if (_at_obstructing_terrain() && facing_player()):
 			has_target = false
 		else:
