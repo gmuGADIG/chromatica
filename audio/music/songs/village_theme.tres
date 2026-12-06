@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Song" format=3 uid="uid://1v0tsxpqvd2j"]
+[gd_resource type="Resource" script_class="Song" format=3 uid="uid://bhn45bb05ppfv"]
 
 [ext_resource type="Script" uid="uid://co2r0p266y1vu" path="res://audio/music/song_resource/song.gd" id="1_jfylg"]
 [ext_resource type="Script" uid="uid://b7okmeqcdjwec" path="res://audio/music/song_resource/section.gd" id="2_dp51q"]
