@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://audio/music/songs/village_theme.tres" id="21_village"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
+region_folder_name = "TestWorld"
 
 [node name="Garonic" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
 position = Vector2(3154, 929)

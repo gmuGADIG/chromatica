@@ -8,7 +8,7 @@
 		"appVersion": "1.5.3",
 		"url": "https://ldtk.io"
 	},
-	"identifier": "Level_4",
+	"identifier": "TestWorld_Level18",
 	"iid": "754252f0-bde0-11f1-b683-cdf370cdfdde",
 	"uid": 12,
 	"worldX": 14464,
@@ -149,5 +149,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [ { "levelIid": "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "dir": "w" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "e" } ]
+	"__neighbours": [ { "levelIid": "5564b330-bde0-11f1-959f-179d63fe71d9", "dir": "s" }, { "levelIid": "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "dir": "w" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "e" } ]
 }
