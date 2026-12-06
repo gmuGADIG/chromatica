@@ -1,7 +1,15 @@
 extends Control
+class_name PauseMenu
+
+signal pause_menu_opened
+signal pause_menu_closed
 
 @export var settings_menu: SettingsMenu
 @export var pause_panel: Control
+
+@export var compendium: Control
+
+@export var player: Player
 
 func _ready() -> void:
 	settings_menu.hide()
@@ -10,7 +18,11 @@ func _ready() -> void:
 	settings_menu.closed.connect(show_pause_menu)
 
 func _process(_delta: float) -> void:
+	if compendium.visible: return
 	if Input.is_action_just_pressed("pause"):
+		if player.state == Player.State.DEAD:
+			return
+		
 		# Hitting pause on the pause screen should unpause, of course
 		if pause_panel.visible:
 			unpause()
@@ -26,11 +38,13 @@ func _process(_delta: float) -> void:
 # Example: Playing a pause sound only here, so it doesn't repeat when you never actually unpaused.
 func pause() -> void:
 	show_pause_menu()
+	pause_menu_opened.emit()
 	get_tree().paused = true
 
 func unpause() -> void:
 	settings_menu.hide()
 	pause_panel.hide()
+	pause_menu_closed.emit()
 	get_tree().paused = false
 
 func show_pause_menu() -> void:

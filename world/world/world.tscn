@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dqna7jw2p650v" path="res://world/world/world.gd" id="1_i0vah"]
 [ext_resource type="PackedScene" uid="uid://c8q0684rdd6yr" path="res://character/player/player.tscn" id="1_yhsm3"]
 [ext_resource type="Resource" uid="uid://bigp7swogixhk" path="res://world/world/world_cache.tres" id="2_1tbfg"]
-[ext_resource type="PackedScene" uid="uid://cbmwi8rfvkird" path="res://ui/pause_menu/pause_menu.tscn" id="5_rk7fn"]
+[ext_resource type="Script" uid="uid://c2fgf2736icbv" path="res://ldtk/scripts/entity_spawner.gd" id="5_j28bi"]
 
-[node name="World2" type="Node2D" unique_id=1762502460 node_paths=PackedStringArray("player") groups=["world"]]
+[node name="World" type="Node2D" unique_id=1762502460 node_paths=PackedStringArray("player") groups=["world"]]
 script = ExtResource("1_i0vah")
 player = NodePath("Player")
 region_folder_name = "RedDomain"
@@ -17,6 +17,6 @@ position = Vector2(928, 2784)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1408860890]
 zoom = Vector2(0.25, 0.25)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=522952111]
-
-[node name="PauseMenu" parent="CanvasLayer" unique_id=2066635479 instance=ExtResource("5_rk7fn")]
+[node name="EntitySpawner" type="Node" parent="." unique_id=580445283]
+script = ExtResource("5_j28bi")
+metadata/_custom_type_script = "uid://c2fgf2736icbv"

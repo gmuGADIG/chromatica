@@ -2,7 +2,7 @@ extends Control
 @onready var file_select: FileSelect = $FileSelect
 @onready var settings_menu: SettingsMenu = $SettingsMenu
 @onready var credits: Credits = $CreditsScene
-@onready var main_menu : Control = $MainMenu
+@onready var main_menu : Control = $TitleScreen
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 
 func open():
-	$MainMenu/Start.grab_focus()
+	$TitleScreen/StartButton.grab_focus()
 	main_menu.show()
 
 func _on_file_select_closed() -> void:

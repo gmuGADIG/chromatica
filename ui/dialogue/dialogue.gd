@@ -58,6 +58,7 @@ func play(dialogue_array : Array[DialogueLine]) -> void:
 
 func finish() -> void:
 	active_dialogue = []
+	$TalkSound.stop()
 	hide()
 	dialogue_finished.emit()
 
@@ -73,7 +74,9 @@ func _play_line() -> void:
 		var this_npc_data : NPCData = npc_id_table[character_id]
 		character_name_box.set_text(this_npc_data.name)
 		character_portrait.set_texture(this_npc_data.portrait_sprite)
+		$TalkSound.pitch_scale = this_npc_data.voice_pitch
 	else:
+		$TalkSound.pitch_scale = 1.0
 		character_name_box.set_text("")
 		character_portrait.set_texture(null) #does this work? IDK! Yes it does!!
 	curr_dialogue_line.emit(current_line)
@@ -90,7 +93,11 @@ func _play_line() -> void:
 			#dialogue_box.set_visible_characters(-1)
 			#break
 		#Otherwise, change the visible character count to the current character index wait for text_rate (in seconds)
+		if not is_playing():
+			break
 		dialogue_box.set_visible_characters(i)
+		if character_id != "NONE" and line_text[i-1] != " " and not $TalkSound.playing:
+			$TalkSound.play()
 		var render_speed : float = _evaluate_render_speed(line_text[i-1])
 		await get_tree().create_timer(render_speed).timeout
 	

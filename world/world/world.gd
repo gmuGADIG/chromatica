@@ -78,7 +78,7 @@ func _ready() -> void:
 		var iid : String = locate_room(player.global_position,true)
 		set_current_room(iid,true)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	if current_room_iid == "":

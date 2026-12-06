@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_2wf0i"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_mvutj"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/cutscene_theme.ogg" id="3_3mr74"]
+
+[sub_resource type="Curve" id="Curve_2wf0i"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_mvutj"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_3mr74"]
+script = ExtResource("2_mvutj")
+section_name = "main loop"
+section_end = 53.06
+fade_period = 0.9
+fade_in_curve = SubResource("Curve_2wf0i")
+fade_out_curve = SubResource("Curve_mvutj")
+
+[resource]
+script = ExtResource("1_2wf0i")
+song_file = ExtResource("3_3mr74")
+sections = Array[ExtResource("2_mvutj")]([SubResource("Resource_3mr74")])

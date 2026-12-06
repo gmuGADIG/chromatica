@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_bfmhr"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_8uxqs"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/faunist_theme.ogg" id="3_ujl3w"]
+
+[sub_resource type="Curve" id="Curve_bfmhr"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_8uxqs"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_ujl3w"]
+script = ExtResource("2_8uxqs")
+section_name = "main loop"
+section_start = 11.05
+section_end = 88.6
+loop = true
+fade_period = 0.1
+fade_in_curve = SubResource("Curve_bfmhr")
+fade_out_curve = SubResource("Curve_8uxqs")
+
+[resource]
+script = ExtResource("1_bfmhr")
+song_file = ExtResource("3_ujl3w")
+sections = Array[ExtResource("2_8uxqs")]([SubResource("Resource_ujl3w")])
