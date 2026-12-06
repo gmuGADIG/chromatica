@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://b4qyqurveaq42" path="res://character/npc/npcs/sorceress/sorceress.tres" id="11_j328r"]
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
 [ext_resource type="PackedScene" uid="uid://crg1307tdbg2f" path="res://character/enemy/ground_enemy/phalanx_bees/phalanx_bees.tscn" id="13_m6qex"]
+[ext_resource type="PackedScene" uid="uid://c7c1lwr411btx" path="res://audio/music/music_player/play_song_for_scene.tscn" id="20_music"]
+[ext_resource type="Resource" path="res://audio/music/songs/village_theme.tres" id="21_village"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 
@@ -58,3 +60,6 @@ position = Vector2(1576, 2816)
 
 [node name="PhalanxBees" parent="." index="12" unique_id=2006609887 instance=ExtResource("13_m6qex")]
 position = Vector2(2808, 2816)
+
+[node name="PlaySongForScene" parent="." instance=ExtResource("20_music")]
+song = ExtResource("21_village")

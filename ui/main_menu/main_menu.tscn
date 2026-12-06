@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ccaf56m5vfuvj" path="res://ui/credits/credits_scene.tscn" id="4_i5wg5"]
 [ext_resource type="Texture2D" uid="uid://csuik853iuqxg" path="res://ui/main_menu/chromatica_logo.png" id="4_w2r0d"]
 [ext_resource type="Texture2D" uid="uid://ch68ee0aobsvp" path="res://temp/temp_art/nirby.png" id="5_6mijq"]
+[ext_resource type="PackedScene" uid="uid://c7c1lwr411btx" path="res://audio/music/music_player/play_song_for_scene.tscn" id="20_music"]
+[ext_resource type="Resource" path="res://audio/music/songs/title_theme.tres" id="21_title"]
 
 [node name="MainMenu" type="Control" unique_id=1450645728]
 layout_mode = 3
@@ -211,6 +213,9 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
 text = "Quit"
+
+[node name="PlaySongForScene" parent="." instance=ExtResource("20_music")]
+song = ExtResource("21_title")
 
 [connection signal="visibility_changed" from="MainMenu" to="." method="_on_main_menu_visibility_changed"]
 [connection signal="pressed" from="MainMenu/Quit" to="." method="_on_button_main_quit_pressed"]
