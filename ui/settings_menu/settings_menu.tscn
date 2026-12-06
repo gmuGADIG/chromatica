@@ -84,6 +84,9 @@ text = "Master"
 [node name="MasterVolumeSlider" type="HSlider" parent="TextureRect/VBoxContainer/HBoxContainer" unique_id=1563713735]
 custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="TextureRect/VBoxContainer" unique_id=1604627938]
 custom_minimum_size = Vector2(150, 10)
@@ -99,6 +102,9 @@ text = "Music"
 [node name="BGMVolumeSlider" type="HSlider" parent="TextureRect/VBoxContainer/HBoxContainer2" unique_id=1823484834]
 custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="TextureRect/VBoxContainer" unique_id=610976568]
 custom_minimum_size = Vector2(150, 0)
@@ -114,6 +120,9 @@ text = "SFX"
 [node name="SFXVolumeSlider" type="HSlider" parent="TextureRect/VBoxContainer/HBoxContainer3" unique_id=853026901]
 custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
 
 [node name="Panel" type="Panel" parent="." unique_id=2022076661]
 layout_mode = 0
