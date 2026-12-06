@@ -13,8 +13,35 @@
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
 [ext_resource type="PackedScene" uid="uid://crg1307tdbg2f" path="res://character/enemy/ground_enemy/phalanx_bees/phalanx_bees.tscn" id="13_m6qex"]
 [ext_resource type="PackedScene" uid="uid://gvq8o64pbrwt" path="res://pickup/pickup_progression.tscn" id="15_7jkkn"]
-[ext_resource type="PackedScene" uid="uid://c7c1lwr411btx" path="res://audio/music/music_player/play_song_for_scene.tscn" id="20_music"]
-[ext_resource type="Resource" uid="uid://1v0tsxpqvd2j" path="res://audio/music/songs/village_theme.tres" id="21_village"]
+[ext_resource type="Script" uid="uid://xcckxpf4f6yl" path="res://audio/music/room_music/room_music.gd" id="20_music"]
+[ext_resource type="Resource" path="res://audio/music/songs/village_theme.tres" id="21_village"]
+[ext_resource type="Resource" path="res://audio/music/songs/blue_domain_desaturated.tres" id="22_blue_desaturated"]
+[ext_resource type="Resource" path="res://audio/music/songs/blue_domain_saturated.tres" id="22_blue_saturated"]
+[ext_resource type="Resource" path="res://audio/music/songs/red_domain_desaturated.tres" id="22_red_desaturated"]
+[ext_resource type="Resource" path="res://audio/music/songs/red_domain_saturated.tres" id="22_red_saturated"]
+[ext_resource type="Resource" path="res://audio/music/songs/yellow_domain_desaturated.tres" id="22_yellow_desaturated"]
+[ext_resource type="Resource" path="res://audio/music/songs/yellow_domain_saturated.tres" id="22_yellow_saturated"]
+[ext_resource type="Script" uid="uid://cses80ngofjr3" path="res://audio/music/room_music/domain_music.gd" id="23_domain"]
+
+[sub_resource type="Resource" id="DomainMusic_red"]
+script = ExtResource("23_domain")
+room_prefix = "RedDomain_"
+saturated = ExtResource("22_red_saturated")
+desaturated = ExtResource("22_red_desaturated")
+
+[sub_resource type="Resource" id="DomainMusic_yellow"]
+script = ExtResource("23_domain")
+room_prefix = "YellowDomain_"
+color = 1
+saturated = ExtResource("22_yellow_saturated")
+desaturated = ExtResource("22_yellow_desaturated")
+
+[sub_resource type="Resource" id="DomainMusic_blue"]
+script = ExtResource("23_domain")
+room_prefix = "BlueDomain_"
+color = 2
+saturated = ExtResource("22_blue_saturated")
+desaturated = ExtResource("22_blue_desaturated")
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 region_folder_name = "TestWorld"
@@ -77,8 +104,11 @@ position = Vector2(13040, 2816)
 [node name="PhalanxBees3" parent="." index="17" unique_id=1720792857 instance=ExtResource("13_m6qex")]
 position = Vector2(11827, 2816)
 
-[node name="PlaySongForScene" parent="." index="18" unique_id=1043582045 instance=ExtResource("20_music")]
-song = ExtResource("21_village")
+[node name="RoomMusic" type="Node" parent="." index="18" unique_id=1043582045 node_paths=PackedStringArray("world")]
+script = ExtResource("20_music")
+world = NodePath("..")
+default_song = ExtResource("21_village")
+domains = Array[ExtResource("23_domain")]([SubResource("DomainMusic_red"), SubResource("DomainMusic_yellow"), SubResource("DomainMusic_blue")])
 
 [node name="PickupProgression" parent="." index="19" unique_id=1752967350 instance=ExtResource("15_7jkkn")]
 modulate = Color(0, 0.4453749, 0.7438017, 1)

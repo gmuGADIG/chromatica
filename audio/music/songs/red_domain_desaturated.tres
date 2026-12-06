@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="Song" format=3]
+[gd_resource type="Resource" script_class="Song" format=3 uid="uid://bp50hfpyhablt"]
 
-[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_vnkpr"]
-[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_oey1p"]
-[ext_resource type="AudioStream" path="res://audio/music/songs/red_domain_desaturated.ogg" id="3_qdu4n"]
+[ext_resource type="Script" uid="uid://co2r0p266y1vu" path="res://audio/music/song_resource/song.gd" id="1_vnkpr"]
+[ext_resource type="Script" uid="uid://b7okmeqcdjwec" path="res://audio/music/song_resource/section.gd" id="2_oey1p"]
+[ext_resource type="AudioStream" uid="uid://dyl2c6ist6g5h" path="res://audio/music/songs/red_domain_desaturated.ogg" id="3_qdu4n"]
 
 [sub_resource type="Curve" id="Curve_vnkpr"]
 _data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
