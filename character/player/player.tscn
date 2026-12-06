@@ -32,8 +32,8 @@
 [ext_resource type="Script" uid="uid://btvuer81245c0" path="res://ui/screen_vignette/vignette.gd" id="27_4u7af"]
 [ext_resource type="PackedScene" uid="uid://clra6nv8aoo0u" path="res://ui/hud/hud.tscn" id="31_r212m"]
 [ext_resource type="AudioStream" uid="uid://yt1ugvtvfk0f" path="res://audio/sfx/jump.ogg" id="40_jumpsfx"]
-[ext_resource type="AudioStream" uid="uid://b4da086sthv3v" path="res://audio/sfx/pickup_01.mp3" id="41_pickup1"]
-[ext_resource type="AudioStream" uid="uid://b2pjqp2k2fj1o" path="res://audio/sfx/pickup_02.mp3" id="42_pickup2"]
+[ext_resource type="AudioStream" uid="uid://du31qyfnmvdit" path="res://audio/sfx/pickup_01.ogg" id="41_pickup1"]
+[ext_resource type="AudioStream" uid="uid://cp2v82vga5oll" path="res://audio/sfx/pickup_02.ogg" id="42_pickup2"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pickup"]
 streams_count = 2
