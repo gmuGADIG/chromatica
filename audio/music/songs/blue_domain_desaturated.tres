@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_s8yv2"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_lerfu"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/blue_domain_desaturated.ogg" id="3_pbsqu"]
+
+[sub_resource type="Curve" id="Curve_s8yv2"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_lerfu"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_pbsqu"]
+script = ExtResource("2_lerfu")
+section_name = "main loop"
+section_end = 248.83452
+loop = true
+fade_period = 0.0
+fade_in_curve = SubResource("Curve_s8yv2")
+fade_out_curve = SubResource("Curve_lerfu")
+
+[resource]
+script = ExtResource("1_s8yv2")
+song_file = ExtResource("3_pbsqu")
+sections = Array[ExtResource("2_lerfu")]([SubResource("Resource_pbsqu")])

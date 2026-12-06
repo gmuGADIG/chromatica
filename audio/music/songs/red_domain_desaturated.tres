@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_vnkpr"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_oey1p"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/red_domain_desaturated.ogg" id="3_qdu4n"]
+
+[sub_resource type="Curve" id="Curve_vnkpr"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_oey1p"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_qdu4n"]
+script = ExtResource("2_oey1p")
+section_name = "main loop"
+section_end = 152.2
+loop = true
+fade_in_curve = SubResource("Curve_vnkpr")
+fade_out_curve = SubResource("Curve_oey1p")
+
+[resource]
+script = ExtResource("1_vnkpr")
+song_file = ExtResource("3_qdu4n")
+sections = Array[ExtResource("2_oey1p")]([SubResource("Resource_qdu4n")])
