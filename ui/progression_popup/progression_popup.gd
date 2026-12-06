@@ -23,6 +23,7 @@ func on_item_unlock(unlock : Progression.Unlockable):
 	show()
 
 func _input(event: InputEvent) -> void:
+	if !visible: return
 	# Input events also include mouse and stick movement, which we don't want no thanks!
 	if event is InputEventKey and event.is_pressed() and not event.is_echo() or InputEventJoypadButton and event.is_pressed() and not event.is_echo() and event is not InputEventMouseMotion and event is not InputEventJoypadMotion:
 		hide()
