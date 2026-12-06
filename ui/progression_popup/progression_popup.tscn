@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://qrortl6lrlps"]
 
-[ext_resource type="Script" uid="uid://dqiwf2agiggq8" path="res://ui/progression_pickup/progression_pickup.gd" id="1_nyymq"]
+[ext_resource type="Script" uid="uid://dqiwf2agiggq8" path="res://ui/progression_popup/progression_popup.gd" id="1_q78hr"]
 
 [node name="ProgressionPickup" type="Control" unique_id=1851202812 node_paths=PackedStringArray("unlock_text_element")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_nyymq")
+script = ExtResource("1_q78hr")
 unlock_text_element = NodePath("Progression unlock text")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1285010948]

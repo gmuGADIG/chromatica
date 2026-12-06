@@ -9,12 +9,12 @@
 [ext_resource type="Resource" uid="uid://b6rpc2vh3bxsl" path="res://character/npc/npcs/ren/ren.tres" id="5_p5yow"]
 [ext_resource type="PackedScene" uid="uid://byyspl5sf8uhg" path="res://character/enemy/carpenter_bee/carpenter_bee.tscn" id="6_p5yow"]
 [ext_resource type="PackedScene" uid="uid://celweuiliojoc" path="res://world/colorable/WindPlant/wind_plant.tscn" id="8_n61ly"]
-[ext_resource type="PackedScene" uid="uid://c6ob4a5w3riaf" path="res://pickup/paint_bucket/paint_bucket.tscn" id="8_wnpta"]
 [ext_resource type="Resource" uid="uid://b4qyqurveaq42" path="res://character/npc/npcs/sorceress/sorceress.tres" id="11_j328r"]
 [ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
 [ext_resource type="PackedScene" uid="uid://crg1307tdbg2f" path="res://character/enemy/ground_enemy/phalanx_bees/phalanx_bees.tscn" id="13_m6qex"]
+[ext_resource type="PackedScene" uid="uid://gvq8o64pbrwt" path="res://pickup/pickup_progression.tscn" id="15_7jkkn"]
 [ext_resource type="PackedScene" uid="uid://c7c1lwr411btx" path="res://audio/music/music_player/play_song_for_scene.tscn" id="20_music"]
-[ext_resource type="Resource" uid="uid://bhn45bb05ppfv" path="res://audio/music/songs/village_theme.tres" id="21_village"]
+[ext_resource type="Resource" uid="uid://1v0tsxpqvd2j" path="res://audio/music/songs/village_theme.tres" id="21_village"]
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
 region_folder_name = "TestWorld"
@@ -44,41 +44,48 @@ position = Vector2(2979, 2868)
 npc_data = ExtResource("11_o17l2")
 dialogue_csv = "res://systems/dialogue/data/test_dialogue_cutscene.csv"
 
-[node name="Pickup" parent="." index="7" unique_id=1498291215 instance=ExtResource("8_wnpta")]
-position = Vector2(2710, 2901)
-
-[node name="WindPlant" parent="." index="8" unique_id=528316572 instance=ExtResource("8_n61ly")]
+[node name="WindPlant" parent="." index="7" unique_id=528316572 instance=ExtResource("8_n61ly")]
 position = Vector2(-296, 2818)
 
-[node name="CarpenterBee" parent="." index="9" unique_id=615538230 instance=ExtResource("6_p5yow")]
+[node name="CarpenterBee" parent="." index="8" unique_id=615538230 instance=ExtResource("6_p5yow")]
 position = Vector2(8037, 2285)
 
-[node name="CarpenterBee2" parent="." index="10" unique_id=1156915259 instance=ExtResource("6_p5yow")]
+[node name="CarpenterBee2" parent="." index="9" unique_id=1156915259 instance=ExtResource("6_p5yow")]
 position = Vector2(13769, 2285)
 
-[node name="CarpenterBee3" parent="." index="11" unique_id=2039088602 instance=ExtResource("6_p5yow")]
+[node name="CarpenterBee3" parent="." index="10" unique_id=2039088602 instance=ExtResource("6_p5yow")]
 position = Vector2(12794, 2285)
 
-[node name="CarpenterBee4" parent="." index="12" unique_id=1129248329 instance=ExtResource("6_p5yow")]
+[node name="CarpenterBee4" parent="." index="11" unique_id=1129248329 instance=ExtResource("6_p5yow")]
 position = Vector2(29837, 98)
 
-[node name="Lizard" parent="." index="13" unique_id=43181616 instance=ExtResource("2_n61ly")]
+[node name="Lizard" parent="." index="12" unique_id=43181616 instance=ExtResource("2_n61ly")]
 position = Vector2(-570, 2816)
 
-[node name="Lizard2" parent="." index="14" unique_id=1107821062 instance=ExtResource("2_n61ly")]
+[node name="Lizard2" parent="." index="13" unique_id=1107821062 instance=ExtResource("2_n61ly")]
 position = Vector2(15139, 2816)
 
-[node name="HermitCrab" parent="." index="15" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
+[node name="HermitCrab" parent="." index="14" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
 position = Vector2(6232, 2816)
 
-[node name="PhalanxBees" parent="." index="16" unique_id=2006609887 instance=ExtResource("13_m6qex")]
+[node name="PhalanxBees" parent="." index="15" unique_id=2006609887 instance=ExtResource("13_m6qex")]
 position = Vector2(9172, 2816)
 
-[node name="PhalanxBees2" parent="." index="17" unique_id=1810578490 instance=ExtResource("13_m6qex")]
+[node name="PhalanxBees2" parent="." index="16" unique_id=1810578490 instance=ExtResource("13_m6qex")]
 position = Vector2(13040, 2816)
 
-[node name="PhalanxBees3" parent="." index="18" unique_id=1720792857 instance=ExtResource("13_m6qex")]
+[node name="PhalanxBees3" parent="." index="17" unique_id=1720792857 instance=ExtResource("13_m6qex")]
 position = Vector2(11827, 2816)
 
-[node name="PlaySongForScene" parent="." index="19" unique_id=1043582045 instance=ExtResource("20_music")]
+[node name="PlaySongForScene" parent="." index="18" unique_id=1043582045 instance=ExtResource("20_music")]
 song = ExtResource("21_village")
+
+[node name="PickupProgression" parent="." index="19" unique_id=1752967350 instance=ExtResource("15_7jkkn")]
+modulate = Color(0, 0.4453749, 0.7438017, 1)
+position = Vector2(1689, 2815)
+item = 2
+
+[node name="PickupProgression2" parent="." index="20" unique_id=1954065607 instance=ExtResource("15_7jkkn")]
+modulate = Color(1, 0.85, 0, 1)
+position = Vector2(4338, 2815)
+item = 1

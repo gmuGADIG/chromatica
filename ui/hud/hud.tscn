@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bauu0mwqrhyw8" path="res://ui/hud/player_health_ui.gd" id="2_e0nub"]
 [ext_resource type="Script" uid="uid://conuinh3o74qv" path="res://ui/hud/player_color_ui.gd" id="3_imuuq"]
 [ext_resource type="PackedScene" uid="uid://cbmwi8rfvkird" path="res://ui/pause_menu/pause_menu.tscn" id="4_w75iv"]
-[ext_resource type="PackedScene" uid="uid://qrortl6lrlps" path="res://ui/progression_pickup/progression_pickup.tscn" id="5_imuuq"]
+[ext_resource type="PackedScene" uid="uid://qrortl6lrlps" path="res://ui/progression_popup/progression_popup.tscn" id="5_imuuq"]
 [ext_resource type="PackedScene" uid="uid://fg8c4ajcdqt6" path="res://ui/compendium/compendium.tscn" id="7_o2lis"]
 
 [sub_resource type="Gradient" id="Gradient_w75iv"]

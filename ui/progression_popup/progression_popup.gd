@@ -19,9 +19,11 @@ func on_item_unlock(unlock : Progression.Unlockable):
 			unlock_text = "UNREGISTERED UNLOCK! EDIT progression_pickup.gd TO INCLUDE: " + Progression.Unlockable.keys()[unlock]
 			printerr(unlock_text)
 	unlock_text_element.text = unlock_text
+	get_tree().paused=true
 	show()
 
 func _input(event: InputEvent) -> void:
 	# Input events also include mouse and stick movement, which we don't want no thanks!
-	if event is InputEventKey or InputEventJoypadButton and event is not InputEventMouseMotion and event is not InputEventJoypadMotion:
+	if event is InputEventKey and event.is_pressed() and not event.is_echo() or InputEventJoypadButton and event.is_pressed() and not event.is_echo() and event is not InputEventMouseMotion and event is not InputEventJoypadMotion:
 		hide()
+		get_tree().paused=false
