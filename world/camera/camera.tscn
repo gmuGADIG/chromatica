@@ -10,7 +10,6 @@ point_count = 4
 
 [node name="Camera" type="Node2D" unique_id=765522635]
 script = ExtResource("1_j3pd7")
-ignore_room_bounds = true
 camera_speed_horizontal = SubResource("Curve_pi78r")
 
 [node name="Node" type="Node" parent="." unique_id=346685543]

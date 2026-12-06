@@ -14,9 +14,6 @@ world_cache = ExtResource("2_1tbfg")
 [node name="Player" parent="." unique_id=1162272003 instance=ExtResource("1_yhsm3")]
 position = Vector2(928, 2784)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1408860890]
-zoom = Vector2(0.25, 0.25)
-
 [node name="EntitySpawner" type="Node" parent="." unique_id=580445283]
 script = ExtResource("5_j28bi")
 metadata/_custom_type_script = "uid://c2fgf2736icbv"
