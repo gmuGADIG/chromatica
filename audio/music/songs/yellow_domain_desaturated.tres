@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_myqjb"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_ernuq"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/yellow_domain_desaturated.ogg" id="3_0cn6c"]
+
+[sub_resource type="Curve" id="Curve_myqjb"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ernuq"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_0cn6c"]
+script = ExtResource("2_ernuq")
+section_name = "main loop"
+section_start = 0.9075353254408887
+section_end = 292.2426253590319
+loop = true
+fade_period = 0.5
+fade_in_curve = SubResource("Curve_myqjb")
+fade_out_curve = SubResource("Curve_ernuq")
+
+[resource]
+script = ExtResource("1_myqjb")
+song_file = ExtResource("3_0cn6c")
+sections = Array[ExtResource("2_ernuq")]([SubResource("Resource_0cn6c")])

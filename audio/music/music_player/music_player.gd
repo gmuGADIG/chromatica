@@ -19,6 +19,9 @@ const LOOP_EPSILON: float = 0.005
 ## OGG playbacks decode this many frames ahead of what is heard, so their
 ## reported position runs ahead by this much (AudioStreamPlaybackResampled's buffer).
 const RESAMPLER_LOOKAHEAD_FRAMES: float = 128.0
+## How long a player is kept silent before it is stopped. Volume changes are ramped over
+## one mix, so stopping only after that avoids cutting off audible sound.
+const RETIRE_DELAY: float = 0.05
 
 @onready var players: Array[AudioStreamPlayer] = [$AudioStreamPlayerA, $AudioStreamPlayerB]
 
@@ -26,6 +29,15 @@ var active_idx: int = 0
 var current_song: Song
 var _in_loop_crossfade: bool = false
 var _loop_crossfade_section: Section = null
+## Loop length and fade period the current loop crossfade was aligned with.
+var _crossfade_loop_len: float = 0.0
+var _crossfade_fade_period: float = 0.0
+## Bumped each time a player starts, so a pending retire doesn't stop a newer playback.
+var _play_ids: Array[int] = [0, 0]
+## A new playback starts at whatever volume it has on its first mix, with no ramp, so
+## players are held silent until they have been mixed once. See _start_player.
+var _awaiting_first_mix: Array[bool] = [false, false]
+var _start_positions: Array[float] = [0.0, 0.0]
 ## Fade level (0..1) of each player, before song gain and loudness are applied.
 var _levels: Array[float] = [0.0, 0.0]
 ## Linear gain from each player's song amplify_db.
@@ -51,9 +63,11 @@ func _ready() -> void:
 		_set_level(i, 0.0)
 
 func _process(_delta: float) -> void:
+	_release_started_players()
 	if _is_paused or _is_transitioning() or not current_song:
 		return
-	_update_section_signals()
+	if not _in_loop_crossfade:
+		_update_section_signals()
 	if current_song.sections.size() > 0 and (_any_playing() or _song_ended()):
 		_handle_section_loops()
 
@@ -83,8 +97,7 @@ func play_song(song: Song, at_point: float = 0.0, transition_time: float = DEFAU
 		_reset_players()
 		active_idx = 0
 		_assign(active_idx, song)
-		_set_level(active_idx, 1.0)
-		_active().play(start_point)
+		_start_player(active_idx, start_point, 1.0)
 		song_changed.emit(song)
 
 ## Play a song starting at a specific section
@@ -228,7 +241,8 @@ func _set_level(idx: int, level: float) -> void:
 	_apply_volume(idx)
 
 func _apply_volume(idx: int) -> void:
-	players[idx].volume_linear = _levels[idx] * _gains[idx] * _loudness * _fade
+	var level := 0.0 if _awaiting_first_mix[idx] else _levels[idx]
+	players[idx].volume_linear = level * _gains[idx] * _loudness * _fade
 
 func _set_loudness_linear(value: float) -> void:
 	_loudness = value
@@ -243,8 +257,7 @@ func _set_fade(value: float) -> void:
 func _start_transition(song: Song, at_point: float, duration: float) -> void:
 	var inactive_idx := 1 - active_idx
 	_assign(inactive_idx, song)
-	_set_level(inactive_idx, 0.0)
-	_inactive().play(at_point)
+	_start_player(inactive_idx, at_point, 0.0)
 	_transition_tween = create_tween()
 	_transition_tween.tween_method(_set_transition_progress, 0.0, 1.0, duration)
 	_transition_tween.finished.connect(_finish_transition)
@@ -271,6 +284,7 @@ func _cancel_crossfades() -> void:
 	_kill_fades()
 	_inactive().stop()
 	_inactive().stream = null
+	_awaiting_first_mix[1 - active_idx] = false
 	_set_level(1 - active_idx, 0.0)
 	_in_loop_crossfade = false
 	_loop_crossfade_section = null
@@ -336,6 +350,9 @@ func _handle_section_loops() -> void:
 	var song_length := active.stream.get_length() if active.stream else 0.0
 	var pos := _get_heard_position(song_length)
 
+	if _in_loop_crossfade and not _crossfade_still_valid(song_length):
+		_abort_loop_crossfade()
+
 	for section in current_song.sections:
 		if not section.loop:
 			continue
@@ -365,14 +382,19 @@ func _handle_section_loops() -> void:
 
 		# Start the next pass once we reach the fade window
 		if _loop_crossfade_section == null and pos >= fade_start and pos >= section.section_start:
-			if fade_len < LOOP_EPSILON:
-				_hard_loop(section, loop_len, song_length)
-				return
 			_start_aligned_loop(loop_len, song_length, 0.0 if uses_preroll else 1.0)
 			_in_loop_crossfade = true
 			_loop_crossfade_section = section
+			_crossfade_loop_len = loop_len
+			_crossfade_fade_period = section.fade_period
 
 		if _in_loop_crossfade and _loop_crossfade_section == section:
+			if fade_len < LOOP_EPSILON:
+				# Hard switch: once the next pass is audible, swap both players in the same mix.
+				if not _awaiting_first_mix[1 - active_idx]:
+					_finish_loop(section)
+				_prev_pos = pos
+				return
 			var t := clampf((pos - fade_start) / fade_len, 0.0, 1.0)
 			if t >= 1.0 or not active.playing:
 				_finish_loop(section)
@@ -422,32 +444,61 @@ func _get_tail(section: Section, loop_end: float, song_length: float) -> float:
 func _start_aligned_loop(loop_len: float, song_length: float, start_level: float) -> void:
 	var inactive_idx := 1 - active_idx
 	_assign(inactive_idx, current_song)
-	_set_level(inactive_idx, start_level)
 	AudioServer.lock()
-	_inactive().play(_get_aligned_target(loop_len, song_length))
+	_start_player(inactive_idx, _get_aligned_target(loop_len, song_length), start_level)
 	AudioServer.unlock()
-
-## Instant aligned switch, used when there is no audio to crossfade with.
-func _hard_loop(section: Section, loop_len: float, song_length: float) -> void:
-	var inactive_idx := 1 - active_idx
-	_assign(inactive_idx, current_song)
-	_set_level(inactive_idx, 1.0)
-	AudioServer.lock()
-	_inactive().play(_get_aligned_target(loop_len, song_length))
-	_active().stop()
-	AudioServer.unlock()
-	_finish_loop(section)
 
 func _finish_loop(section: Section) -> void:
-	_active().stop()
-	_active().stream = null
-	_set_level(active_idx, 0.0)
+	_retire(active_idx)
 	active_idx = 1 - active_idx
 	_in_loop_crossfade = false
 	_loop_crossfade_section = null
 	_set_level(active_idx, 1.0)
 	_prev_pos = _active().get_playback_position()
 	section_looped.emit(section.section_name)
+
+## Whether the running loop crossfade still matches its section. Editing the loop
+## mid-crossfade (unticking it, moving its ends, changing the fade) invalidates it.
+func _crossfade_still_valid(song_length: float) -> bool:
+	var section := _loop_crossfade_section
+	if section not in current_song.sections or not _can_loop_in_section(section):
+		return false
+	var loop_len := _get_loop_end(section, song_length) - section.section_start
+	return absf(loop_len - _crossfade_loop_len) < LOOP_EPSILON and is_equal_approx(section.fade_period, _crossfade_fade_period)
+
+## Drops the incoming pass and returns the current one to full volume.
+func _abort_loop_crossfade() -> void:
+	_retire(1 - active_idx)
+	_set_level(active_idx, 1.0)
+	_in_loop_crossfade = false
+	_loop_crossfade_section = null
+
+## Starts a player. When starting partway into the file it is held at silence until it
+## has been mixed once (_release_started_players), so the mixer ramps it in rather than
+## starting mid-waveform. Files start at silence, so playing from 0 needs no hold.
+func _start_player(idx: int, position: float, level: float) -> void:
+	_awaiting_first_mix[idx] = position > 0.0
+	_set_level(idx, level)
+	_play_ids[idx] += 1
+	players[idx].play(position)
+	_start_positions[idx] = players[idx].get_playback_position()
+
+func _release_started_players() -> void:
+	for i in players.size():
+		if _awaiting_first_mix[i] and (not players[i].playing or players[i].get_playback_position() > _start_positions[i] + 0.001):
+			_awaiting_first_mix[i] = false
+			_apply_volume(i)
+
+## Fades a player to silence over one mix, then stops it.
+func _retire(idx: int) -> void:
+	_awaiting_first_mix[idx] = false
+	_set_level(idx, 0.0)
+	var play_id := _play_ids[idx]
+	get_tree().create_timer(RETIRE_DELAY).timeout.connect(func() -> void:
+		if _play_ids[idx] == play_id and idx != active_idx:
+			players[idx].stop()
+			players[idx].stream = null
+	)
 
 ## Turns the stream's own loop on or off for native-mode sections.
 func _set_native_loop(stream: AudioStreamOggVorbis, section: Section, enabled: bool) -> void:
@@ -461,6 +512,7 @@ func _reset_players() -> void:
 		players[i].stop()
 		players[i].stream = null
 		players[i].stream_paused = false
+		_awaiting_first_mix[i] = false
 		_set_level(i, 0.0)
 	_in_loop_crossfade = false
 	_loop_crossfade_section = null

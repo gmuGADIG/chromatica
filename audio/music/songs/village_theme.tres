@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_jfylg"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_dp51q"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/village_theme.ogg" id="3_uata2"]
+
+[sub_resource type="Curve" id="Curve_jfylg"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_dp51q"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_uata2"]
+script = ExtResource("2_dp51q")
+section_name = "main loop"
+section_start = 15.234
+section_end = 121.35
+loop = true
+fade_period = 1.0
+fade_in_curve = SubResource("Curve_jfylg")
+fade_out_curve = SubResource("Curve_dp51q")
+
+[resource]
+script = ExtResource("1_jfylg")
+song_file = ExtResource("3_uata2")
+sections = Array[ExtResource("2_dp51q")]([SubResource("Resource_uata2")])
