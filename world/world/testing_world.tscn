@@ -23,6 +23,7 @@
 [ext_resource type="Resource" uid="uid://pa25dlhfy8tf" path="res://audio/music/songs/yellow_domain_saturated.tres" id="22_yellow_saturated"]
 [ext_resource type="Script" uid="uid://cses80ngofjr3" path="res://audio/music/room_music/domain_music.gd" id="23_domain"]
 [ext_resource type="AudioStream" uid="uid://cn85koa1qu2yc" path="res://audio/music/stingers/color_unlock_stinger.ogg" id="24_stinger"]
+[ext_resource type="PackedScene" uid="uid://c6ob4a5w3riaf" path="res://pickup/paint_bucket/paint_bucket.tscn" id="24_u55hy"]
 
 [sub_resource type="Resource" id="DomainMusic_red"]
 script = ExtResource("23_domain")
@@ -121,3 +122,15 @@ item = 2
 modulate = Color(1, 0.85, 0, 1)
 position = Vector2(4338, 2815)
 item = 1
+
+[node name="Pickup" parent="." index="21" unique_id=1498291215 instance=ExtResource("24_u55hy")]
+position = Vector2(471, 2670)
+
+[node name="Pickup2" parent="." index="22" unique_id=1562256273 instance=ExtResource("24_u55hy")]
+position = Vector2(973, 2235)
+
+[node name="Pickup3" parent="." index="23" unique_id=787193617 instance=ExtResource("24_u55hy")]
+position = Vector2(717, 2454)
+
+[node name="Pickup4" parent="." index="24" unique_id=1784601861 instance=ExtResource("24_u55hy")]
+position = Vector2(508, 2194)
