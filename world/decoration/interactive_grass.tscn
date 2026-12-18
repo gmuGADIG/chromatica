@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://43wc0yjyj2ly" path="res://world/decoration/interactive_grass.gdshader" id="1_3kbeb"]
 [ext_resource type="Script" uid="uid://kxhyh8ph3v8i" path="res://world/decoration/interactive_grass.gd" id="1_4y3bf"]
-[ext_resource type="Texture2D" uid="uid://ceqcingkpdf2n" path="res://temp/temp_art/temp-grass.png" id="2_4y3bf"]
+[ext_resource type="Texture2D" uid="uid://ovxjv4df3b64" path="res://temp/temp_art/temp-grass.png" id="2_4y3bf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 resource_local_to_scene = true
@@ -13,6 +13,8 @@ shader_parameter/skew = 0.0
 size = Vector2(150, 163)
 
 [node name="InteractiveGrass" type="Area2D" unique_id=1966995250]
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_4y3bf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162147261]

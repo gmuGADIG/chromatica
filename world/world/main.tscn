@@ -1,0 +1,206 @@
+[gd_scene format=4 uid="uid://be0gbyvmw0gcx"]
+
+[ext_resource type="Texture2D" uid="uid://f6wg7a7t2jo7" path="res://world/decoration/BlueDomainGrass/Art/White_background.png" id="1_3l6bs"]
+[ext_resource type="Texture2D" uid="uid://b08qs2lddibmx" path="res://world/decoration/BlueDomainGrass/Art/blue_grass1.png" id="1_r0dcm"]
+[ext_resource type="PackedScene" uid="uid://v312c2564i2o" path="res://world/world/world.tscn" id="1_vq0lp"]
+[ext_resource type="Texture2D" uid="uid://cxehjra0y4skx" path="res://world/decoration/BlueDomainGrass/Art/Stalagmite.png" id="2_ygho7"]
+[ext_resource type="Texture2D" uid="uid://bq5mvphoyvnif" path="res://world/decoration/BlueDomainGrass/Art/Blue_Tilemap.png" id="3_tlebi"]
+[ext_resource type="Shader" uid="uid://dspk7uco1f7nt" path="res://world/world/blur.gdshader" id="5_5e7ml"]
+
+[sub_resource type="Shader" id="Shader_tlebi"]
+code = "shader_type canvas_item;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vklci"]
+shader = SubResource("Shader_tlebi")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5e7ml"]
+shader = SubResource("Shader_tlebi")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3l6bs"]
+texture = ExtResource("3_tlebi")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_abj5x"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_3l6bs")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wwiiy"]
+shader = ExtResource("5_5e7ml")
+shader_parameter/amount = 0.638000030305
+
+[node name="Main" type="Node2D" unique_id=825518161]
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=475020272]
+layer = -1
+follow_viewport_scale = -1.0
+
+[node name="CanvasLayer5" type="CanvasLayer" parent="." unique_id=1831611907]
+follow_viewport_enabled = true
+follow_viewport_scale = 0.6
+
+[node name="BlueGrass3" type="Sprite2D" parent="CanvasLayer5" unique_id=572876288]
+material = SubResource("ShaderMaterial_vklci")
+position = Vector2(3322, 8706)
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-912.5237, -2940.1426)
+region_enabled = true
+
+[node name="Stalagmite" type="Sprite2D" parent="CanvasLayer5/BlueGrass3" unique_id=1074212593]
+material = SubResource("ShaderMaterial_5e7ml")
+scale = Vector2(2, 2)
+texture = ExtResource("2_ygho7")
+offset = Vector2(-1232.9364, -1488.2612)
+
+[node name="BlueGrass1" type="Sprite2D" parent="CanvasLayer5/BlueGrass3" unique_id=1414714236]
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-2070.5237, -3325.1426)
+
+[node name="BlueGrass2" type="Sprite2D" parent="CanvasLayer5/BlueGrass3" unique_id=460832050]
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-1409.3015, -3442.3647)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="CanvasLayer5/BlueGrass3" unique_id=1635978197]
+position = Vector2(-4254.5234, -8602.144)
+tile_map_data = PackedByteArray("AAAUACkAAAABAAAAAAAUACoAAAABAAEAAAAUACsAAAABAAEAAAAUACwAAAABAAEAAAAUAC0AAAABAAEAAAAUAC4AAAABAAEAAAAVAC4AAAABAAEAAAAWAC4AAAABAAEAAAAVAC0AAAABAAEAAAAVACwAAAABAAEAAAAVACsAAAABAAEAAAAVACoAAAABAAEAAAAVACkAAAABAAAAAAAWACkAAAACAAAAAAAWACoAAAACAAEAAAAWACsAAAABAAMAAAAWACwAAAABAAEAAAAWAC0AAAABAAEAAAATAC4AAAABAAEAAAATAC0AAAABAAEAAAATACwAAAABAAEAAAATACsAAAABAAEAAAATACkAAAAAAAAAAAATACoAAAAAAAMAAAASACoAAAABAAAAAAARACoAAAABAAAAAAAQACoAAAAAAAAAAAAQACsAAAAAAAMAAAAQACwAAAABAAEAAAAQAC0AAAABAAEAAAAQAC4AAAABAAEAAAAPAC4AAAABAAEAAAARAC4AAAABAAEAAAASAC4AAAABAAEAAAASAC0AAAABAAEAAAASACwAAAABAAEAAAASACsAAAABAAEAAAARACsAAAABAAEAAAARACwAAAABAAEAAAARAC0AAAABAAEAAAAPACsAAAAAAAAAAAAPACwAAAAAAAMAAAAPAC0AAAABAAEAAAAOAC4AAAAAAAEAAAAOAC0AAAAAAAEAAAAOACwAAAAAAAAAAAAXACsAAAACAAAAAAAXACwAAAABAAMAAAAXAC0AAAABAAEAAAAYAC0AAAABAAMAAAAYAC4AAAABAAEAAAAXAC4AAAABAAEAAAAZAC4AAAABAAEAAAAaAC4AAAACAAEAAAAaAC0AAAACAAAAAAAZAC0AAAABAAAAAAAYACwAAAACAAAAAAAPAC8AAAABAAIAAAAQAC8AAAABAAIAAAARAC8AAAABAAIAAAASAC8AAAABAAIAAAATAC8AAAABAAIAAAAUAC8AAAABAAIAAAAVAC8AAAABAAIAAAAWAC8AAAABAAIAAAAXAC8AAAABAAIAAAAYAC8AAAABAAIAAAAZAC8AAAABAAIAAAAaAC8AAAACAAIAAAAOAC8AAAAAAAIAAAA=")
+tile_set = SubResource("TileSet_abj5x")
+
+[node name="WhiteBackground3" type="Sprite2D" parent="CanvasLayer5/BlueGrass3" unique_id=610856543]
+modulate = Color(1, 1, 1, 0.05882353)
+position = Vector2(1916158300, 5274738700)
+scale = Vector2(100000000, 100000000)
+texture = ExtResource("1_3l6bs")
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="." unique_id=560550962]
+follow_viewport_enabled = true
+follow_viewport_scale = 0.7
+
+[node name="BlueGrass4" type="Sprite2D" parent="CanvasLayer4" unique_id=1611537413]
+position = Vector2(3492.9998, 5549.7144)
+texture = ExtResource("1_r0dcm")
+offset = Vector2(469, 418)
+region_enabled = true
+
+[node name="Stalagmite2" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=1391988264]
+position = Vector2(-1011.5713, -99.71387)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ygho7")
+offset = Vector2(-36.388916, 240.66675)
+
+[node name="BlueGrass5" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=891782984]
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-689, 33)
+
+[node name="BlueGrass6" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=68038575]
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-27.777832, -84.22217)
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="CanvasLayer4/BlueGrass4" unique_id=594083001]
+position = Vector2(-2872.9998, -5244)
+tile_map_data = PackedByteArray("AAAUACkAAAABAAAAAAAUACoAAAABAAEAAAAUACsAAAABAAEAAAAUACwAAAABAAEAAAAUAC0AAAABAAEAAAAUAC4AAAABAAEAAAAVAC4AAAABAAEAAAAWAC4AAAABAAEAAAAVAC0AAAABAAEAAAAVACwAAAABAAEAAAAVACsAAAABAAEAAAAVACoAAAABAAEAAAAVACkAAAABAAAAAAAWACkAAAACAAAAAAAWACoAAAACAAEAAAAWACsAAAABAAMAAAAWACwAAAABAAEAAAAWAC0AAAABAAEAAAATAC4AAAABAAEAAAATAC0AAAABAAEAAAATACwAAAABAAEAAAATACsAAAABAAEAAAATACkAAAAAAAAAAAATACoAAAAAAAMAAAASACoAAAABAAAAAAARACoAAAABAAAAAAAQACoAAAAAAAAAAAAQACsAAAAAAAMAAAAQACwAAAABAAEAAAAQAC0AAAABAAEAAAAQAC4AAAABAAEAAAAPAC4AAAABAAEAAAARAC4AAAABAAEAAAASAC4AAAABAAEAAAASAC0AAAABAAEAAAASACwAAAABAAEAAAASACsAAAABAAEAAAARACsAAAABAAEAAAARACwAAAABAAEAAAARAC0AAAABAAEAAAAPACsAAAAAAAAAAAAPACwAAAAAAAMAAAAPAC0AAAABAAEAAAAOAC4AAAAAAAEAAAAOAC0AAAAAAAEAAAAOACwAAAAAAAAAAAAXACsAAAACAAAAAAAXACwAAAABAAMAAAAXAC0AAAABAAEAAAAYAC0AAAABAAMAAAAYAC4AAAABAAEAAAAXAC4AAAABAAEAAAAZAC4AAAABAAEAAAAaAC4AAAACAAEAAAAaAC0AAAACAAAAAAAZAC0AAAABAAAAAAAYACwAAAACAAAAAAAPAC8AAAABAAIAAAAQAC8AAAABAAIAAAARAC8AAAABAAIAAAASAC8AAAABAAIAAAATAC8AAAABAAIAAAAUAC8AAAABAAIAAAAVAC8AAAABAAIAAAAWAC8AAAABAAIAAAAXAC8AAAABAAIAAAAYAC8AAAABAAIAAAAZAC8AAAABAAIAAAAaAC8AAAACAAIAAAAOAC8AAAAAAAIAAAA=")
+tile_set = SubResource("TileSet_abj5x")
+
+[node name="BlueGrass3" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=1407411863]
+position = Vector2(-1162.8569, -22.856934)
+texture = ExtResource("1_r0dcm")
+offset = Vector2(469, 418)
+region_enabled = true
+
+[node name="Stalagmite" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=1355700458]
+position = Vector2(-2174.4282, -122.5708)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ygho7")
+offset = Vector2(-36.388916, 240.66675)
+
+[node name="BlueGrass1" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=89843837]
+position = Vector2(-1162.8569, -22.856934)
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-689, 33)
+
+[node name="BlueGrass2" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=19173789]
+position = Vector2(-1162.8569, -22.856934)
+texture = ExtResource("1_r0dcm")
+offset = Vector2(-27.777832, -84.22217)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="CanvasLayer4/BlueGrass4" unique_id=867805332]
+position = Vector2(-4035.857, -5266.8574)
+tile_map_data = PackedByteArray("AAAUACkAAAABAAAAAAAUACoAAAABAAEAAAAUACsAAAABAAEAAAAUACwAAAABAAEAAAAUAC0AAAABAAEAAAAUAC4AAAABAAEAAAAVAC4AAAABAAEAAAAWAC4AAAABAAEAAAAVAC0AAAABAAEAAAAVACwAAAABAAEAAAAVACsAAAABAAEAAAAVACoAAAABAAEAAAAVACkAAAABAAAAAAAWACkAAAACAAAAAAAWACoAAAACAAEAAAAWACsAAAABAAMAAAAWACwAAAABAAEAAAAWAC0AAAABAAEAAAATAC4AAAABAAEAAAATAC0AAAABAAEAAAATACwAAAABAAEAAAATACsAAAABAAEAAAATACkAAAAAAAAAAAATACoAAAAAAAMAAAASACoAAAABAAAAAAARACoAAAABAAAAAAAQACoAAAAAAAAAAAAQACsAAAAAAAMAAAAQACwAAAABAAEAAAAQAC0AAAABAAEAAAAQAC4AAAABAAEAAAAPAC4AAAABAAEAAAARAC4AAAABAAEAAAASAC4AAAABAAEAAAASAC0AAAABAAEAAAASACwAAAABAAEAAAASACsAAAABAAEAAAARACsAAAABAAEAAAARACwAAAABAAEAAAARAC0AAAABAAEAAAAPACsAAAAAAAAAAAAPACwAAAAAAAMAAAAPAC0AAAABAAEAAAAOAC4AAAAAAAEAAAAOAC0AAAAAAAEAAAAOACwAAAAAAAAAAAAXACsAAAACAAAAAAAXACwAAAABAAMAAAAXAC0AAAABAAEAAAAYAC0AAAABAAMAAAAYAC4AAAABAAEAAAAXAC4AAAABAAEAAAAZAC4AAAABAAEAAAAaAC4AAAACAAEAAAAaAC0AAAACAAAAAAAZAC0AAAABAAAAAAAYACwAAAACAAAAAAAPAC8AAAABAAIAAAAQAC8AAAABAAIAAAARAC8AAAABAAIAAAASAC8AAAABAAIAAAATAC8AAAABAAIAAAAUAC8AAAABAAIAAAAVAC8AAAABAAIAAAAWAC8AAAABAAIAAAAXAC8AAAABAAIAAAAYAC8AAAABAAIAAAAZAC8AAAABAAIAAAAaAC8AAAACAAIAAAAOAC8AAAAAAAIAAAA=")
+tile_set = SubResource("TileSet_abj5x")
+
+[node name="WhiteBackground" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=1991285459]
+modulate = Color(1, 1, 1, 0.05882353)
+position = Vector2(188104, 521872.28)
+scale = Vector2(10000, 10000)
+texture = ExtResource("1_3l6bs")
+
+[node name="WhiteBackground2" type="Sprite2D" parent="CanvasLayer4/BlueGrass4" unique_id=2038362777]
+material = SubResource("ShaderMaterial_wwiiy")
+position = Vector2(188104, 521872.28)
+scale = Vector2(10000, 10000)
+texture = ExtResource("1_3l6bs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1140761003]
+follow_viewport_enabled = true
+follow_viewport_scale = 0.9
+
+[node name="Stalagmite" type="Sprite2D" parent="CanvasLayer" unique_id=691286112]
+position = Vector2(2104.4446, 5571.1113)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ygho7")
+
+[node name="BlueGrass3" type="Sprite2D" parent="CanvasLayer" unique_id=449010036]
+position = Vector2(2490.6667, 5468.5557)
+texture = ExtResource("1_r0dcm")
+
+[node name="BlueGrass1" type="Sprite2D" parent="CanvasLayer" unique_id=1304662664]
+position = Vector2(2798.6667, 5469.5557)
+texture = ExtResource("1_r0dcm")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="CanvasLayer" unique_id=1392038337]
+position = Vector2(-0.3333876, 315.55557)
+tile_map_data = PackedByteArray("AAAUACkAAAABAAAAAAAUACoAAAABAAEAAAAUACsAAAABAAEAAAAUACwAAAABAAEAAAAUAC0AAAABAAEAAAAUAC4AAAABAAIAAAAVAC4AAAABAAIAAAAWAC4AAAABAAIAAAAVAC0AAAABAAEAAAAVACwAAAABAAEAAAAVACsAAAABAAEAAAAVACoAAAABAAEAAAAVACkAAAABAAAAAAAWACkAAAACAAAAAAAWACoAAAACAAEAAAAWACsAAAABAAMAAAAWACwAAAABAAEAAAAWAC0AAAABAAEAAAATAC4AAAABAAIAAAATAC0AAAABAAEAAAATACwAAAABAAEAAAATACsAAAABAAEAAAATACkAAAAAAAAAAAATACoAAAAAAAMAAAASACoAAAABAAAAAAARACoAAAABAAAAAAAQACoAAAAAAAAAAAAQACsAAAAAAAMAAAAQACwAAAABAAEAAAAQAC0AAAABAAEAAAAQAC4AAAABAAIAAAAPAC4AAAABAAIAAAARAC4AAAABAAIAAAASAC4AAAABAAIAAAASAC0AAAABAAEAAAASACwAAAABAAEAAAASACsAAAABAAEAAAARACsAAAABAAEAAAARACwAAAABAAEAAAARAC0AAAABAAEAAAAPACsAAAAAAAAAAAAPACwAAAAAAAMAAAAPAC0AAAABAAEAAAAOAC0AAAAAAAEAAAAOACwAAAAAAAAAAAAXACsAAAACAAAAAAAXACwAAAABAAMAAAAXAC0AAAABAAEAAAAYAC0AAAABAAMAAAAYAC4AAAABAAIAAAAXAC4AAAABAAIAAAAZAC4AAAABAAIAAAAaAC4AAAACAAIAAAAaAC0AAAACAAAAAAAZAC0AAAABAAAAAAAYACwAAAACAAAAAAAOAC4AAAAAAAIAAAA=")
+tile_set = SubResource("TileSet_abj5x")
+
+[node name="WhiteBackground" type="Sprite2D" parent="CanvasLayer" unique_id=630407331]
+modulate = Color(1, 1, 1, 0.05882353)
+position = Vector2(1897, 5222)
+scale = Vector2(100, 100)
+texture = ExtResource("1_3l6bs")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1939208593]
+follow_viewport_enabled = true
+
+[node name="World" parent="CanvasLayer2" unique_id=1762502460 instance=ExtResource("1_vq0lp")]

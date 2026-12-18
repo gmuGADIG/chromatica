@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdg3ubytcovgp"]
+
+[ext_resource type="Script" uid="uid://kxhyh8ph3v8i" path="res://world/decoration/interactive_grass.gd" id="1_ot73e"]
+[ext_resource type="Shader" uid="uid://43wc0yjyj2ly" path="res://world/decoration/interactive_grass.gdshader" id="2_mpmaq"]
+[ext_resource type="Texture2D" uid="uid://b08qs2lddibmx" path="res://world/decoration/BlueDomainGrass/Art/blue_grass1.png" id="3_qj1h2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+resource_local_to_scene = true
+shader = ExtResource("2_mpmaq")
+shader_parameter/skew = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(150, 163)
+
+[node name="InteractiveGrass" type="Area2D" unique_id=1966995250]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_ot73e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162147261]
+material = SubResource("ShaderMaterial_g4v7s")
+position = Vector2(0, -91)
+texture = ExtResource("3_qj1h2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508320937]
+position = Vector2(0, -81.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
