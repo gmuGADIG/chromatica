@@ -1,7 +1,7 @@
 extends Control
 ## Placeholder opening cutscene: plays the cutscene theme over a blank screen.
 
-const NEXT_SCENE: String = "res://world/world/testing_world.tscn"
+const NEXT_SCENE: String = "res://world/world/main.tscn"
 
 @export var song: Song
 
