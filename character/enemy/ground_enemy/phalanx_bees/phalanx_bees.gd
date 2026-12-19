@@ -58,6 +58,7 @@ func can_see_player() -> bool:
 	return false
 
 func _update_facing_direction() -> void:
+	if Engine.is_editor_hint(): return
 	back_player_ray.target_position.x = (-1) * facing_dir * player_sight_distance
 	super._update_facing_direction()
 

@@ -35,12 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://du31qyfnmvdit" path="res://audio/sfx/pickup_01.ogg" id="41_pickup1"]
 [ext_resource type="AudioStream" uid="uid://cp2v82vga5oll" path="res://audio/sfx/pickup_02.ogg" id="42_pickup2"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pickup"]
-streams_count = 2
-stream_0/stream = ExtResource("41_pickup1")
-stream_1/stream = ExtResource("42_pickup2")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r212m"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tkl2s"]
 size = Vector2(164, 256)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oul6g"]
@@ -51,6 +46,11 @@ size = Vector2(133, 261)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3pmv"]
 size = Vector2(130, 259)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pickup"]
+streams_count = 2
+stream_0/stream = ExtResource("41_pickup1")
+stream_1/stream = ExtResource("42_pickup2")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ygsv2"]
 shader = ExtResource("25_ygsv2")
@@ -163,7 +163,7 @@ metadata/_custom_type_script = "uid://cg00jpsjgo1fo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attacks/Uppercut/PlayerHurtbox" unique_id=1886765406]
 position = Vector2(110, 0)
-shape = SubResource("RectangleShape2D_r212m")
+shape = SubResource("RectangleShape2D_tkl2s")
 
 [node name="Sprite2D" type="Sprite2D" parent="Attacks/Uppercut/PlayerHurtbox" unique_id=643035562]
 position = Vector2(112, -8)

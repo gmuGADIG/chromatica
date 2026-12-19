@@ -91,5 +91,6 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _update_hurtbox_shape() -> void:
+	if Engine.is_editor_hint(): return
 	collision_shape.shape.size = hurtbox_shape
 	collision_shape.position = offset
