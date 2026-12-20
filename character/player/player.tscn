@@ -36,7 +36,6 @@
 [ext_resource type="AudioStream" uid="uid://cp2v82vga5oll" path="res://audio/sfx/pickup_02.ogg" id="42_pickup2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tkl2s"]
-size = Vector2(164, 256)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oul6g"]
 size = Vector2(96, 240)

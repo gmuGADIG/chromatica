@@ -8,9 +8,7 @@ class_name PlayerBrush
 @export var brush_recovery : float = 0.2
 
 func _ready() -> void:
-	hurtbox.enemy_hit.connect(func(enemy: EnemyHitbox) -> void:
-		enemy.hit(DamageInfo.new(brush_damage,player.paint_selector.current_color))
-	)
+	hurtbox.enemy_hit.connect(hit)
 	#hurtbox.
 
 func _input(event: InputEvent):
@@ -37,3 +35,6 @@ func swing_brush(dir : Vector2) -> void:
 		func() -> void:
 			player.state = Player.State.NONE
 	)
+
+func hit(enemy: EnemyHitbox) -> void:
+	enemy.hit(DamageInfo.new(brush_damage,player.paint_selector.current_color))

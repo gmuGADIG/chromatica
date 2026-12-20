@@ -23,9 +23,7 @@ func _ready() -> void:
 	if not is_equal_approx(uppercut_horizontal_velocity.max_domain,uppercut_vertical_velocity.max_domain):
 		printerr("Domains between two uppercut velocities different")
 	
-	hurtbox.enemy_hit.connect(func(enemy: EnemyHitbox) -> void:
-		enemy.hit(DamageInfo.new(damage,player.paint_selector.current_color))
-	)
+	hurtbox.enemy_hit.connect(hit)
 
 func _input(event : InputEvent) -> void:
 	if Dialogue.is_playing():
@@ -81,3 +79,6 @@ func uppercut():
 # checks if player is in uppercut state
 func is_in_uppercut() -> bool:
 	return player.state == Player.State.UPPERCUT
+
+func hit(enemy: EnemyHitbox) -> void:
+	enemy.hit(DamageInfo.new(damage,player.paint_selector.current_color))
