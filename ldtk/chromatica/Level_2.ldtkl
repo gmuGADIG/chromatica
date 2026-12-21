@@ -51,7 +51,24 @@
 			"seed": 1229108,
 			"overrideTilesetUid": null,
 			"gridTiles": [],
-			"entityInstances": []
+			"entityInstances": [
+				{
+					"__identifier": "Gate",
+					"__grid": [140,175],
+					"__pivot": [0.5,1],
+					"__tags": ["Gate"],
+					"__tile": null,
+					"__smartColor": "#BE4A2F",
+					"iid": "b7b514c0-e4f0-11f1-9393-01e7cfae4a33",
+					"width": 128,
+					"height": 656,
+					"defUid": 16,
+					"px": [2248,2816],
+					"fieldInstances": [],
+					"__worldX": 2248,
+					"__worldY": 2816
+				}
+			]
 		},
 		{
 			"__identifier": "Walls",
