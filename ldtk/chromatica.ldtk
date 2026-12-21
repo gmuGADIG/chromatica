@@ -1784,14 +1784,14 @@
 				"externalRelPath": "chromatica/YellowDomain_Level3.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "w" }, { "levelIid": "f0f7bff0-bde0-11f1-9329-ed8bd46a91fa", "dir": "w" }, { "levelIid": "3f18b460-bde0-11f1-9542-1556e27b420b", "dir": "sw" } ]
+				"__neighbours": [ { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "w" }, { "levelIid": "3f18b460-bde0-11f1-9542-1556e27b420b", "dir": "sw" } ]
 			},
 			{
 				"identifier": "YellowDomain_Level4",
 				"iid": "f0f7bff0-bde0-11f1-9329-ed8bd46a91fa",
 				"uid": 56005,
-				"worldX": 27904,
-				"worldY": -6656,
+				"worldX": 10112,
+				"worldY": -14208,
 				"worldDepth": 0,
 				"pxWid": 3072,
 				"pxHei": 8192,
@@ -1807,7 +1807,7 @@
 				"externalRelPath": "chromatica/YellowDomain_Level4.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [{ "levelIid": "3f96a960-bde0-11f1-9329-6dc6e52d49a7", "dir": "e" }]
+				"__neighbours": []
 			},
 			{
 				"identifier": "YellowDomain_Level5",

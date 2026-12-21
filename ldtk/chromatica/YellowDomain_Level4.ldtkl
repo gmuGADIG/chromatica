@@ -11,8 +11,8 @@
 	"identifier": "YellowDomain_Level4",
 	"iid": "f0f7bff0-bde0-11f1-9329-ed8bd46a91fa",
 	"uid": 56005,
-	"worldX": 27904,
-	"worldY": -6656,
+	"worldX": 10112,
+	"worldY": -14208,
 	"worldDepth": 0,
 	"pxWid": 3072,
 	"pxHei": 8192,
@@ -65,8 +65,8 @@
 					"defUid": 12,
 					"px": [2440,2640],
 					"fieldInstances": [],
-					"__worldX": 30344,
-					"__worldY": -4016
+					"__worldX": 12552,
+					"__worldY": -11568
 				}
 			]
 		},
@@ -809,5 +809,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [{ "levelIid": "3f96a960-bde0-11f1-9329-6dc6e52d49a7", "dir": "e" }]
+	"__neighbours": []
 }
