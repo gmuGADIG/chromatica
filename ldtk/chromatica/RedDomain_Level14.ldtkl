@@ -102,11 +102,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [
-		{ "levelIid": "0542c8b0-bde0-11f1-b386-19925071e798", "dir": "o" },
-		{ "levelIid": "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "dir": "o" },
-		{ "levelIid": "fac36b60-bde0-11f1-a212-511e37ea5bef", "dir": "o" },
-		{ "levelIid": "ec830b00-bde0-11f1-a212-f922df620046", "dir": "sw" },
-		{ "levelIid": "ff855cd0-bde0-11f1-b386-0740919c1070", "dir": "w" }
-	]
+	"__neighbours": [ { "levelIid": "f87cfdd2-bde0-11f1-a212-9fd3739d0cde", "dir": "o" }, { "levelIid": "fac36b60-bde0-11f1-a212-511e37ea5bef", "dir": "o" }, { "levelIid": "ec830b00-bde0-11f1-a212-f922df620046", "dir": "sw" }, { "levelIid": "ff855cd0-bde0-11f1-b386-0740919c1070", "dir": "w" } ]
 }
