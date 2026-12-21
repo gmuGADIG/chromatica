@@ -2,7 +2,6 @@
 extends Node
 class_name DesaturationComponent
 
-
 @export var shader : Shader
 @export var targets : Array[CanvasItem]:
 	set(val):
@@ -58,3 +57,19 @@ func update_shader_parameters() -> void:
 		shader_mat.set_shader_parameter("red_scale",red_scale)
 		shader_mat.set_shader_parameter("yellow_scale",yellow_scale)
 		shader_mat.set_shader_parameter("blue_scale",blue_scale)
+
+
+#func _process(delta: float) -> void:
+	#red_scale = move_toward(red_scale,0.0,0.05*delta)
+	#yellow_scale = move_toward(yellow_scale,0.0,0.05*delta)
+	#blue_scale = move_toward(blue_scale,0.0,0.05*delta)
+
+
+func _on_colorable_component_color_changed(new_color: Paint.Hue) -> void:
+	match new_color:
+		Paint.Hue.RED:
+			red_scale = move_toward(red_scale,1.0,0.5)
+		Paint.Hue.YELLOW:
+			yellow_scale = move_toward(yellow_scale,1.0,0.5)
+		Paint.Hue.BLUE:
+			blue_scale = move_toward(blue_scale,1.0,0.5)

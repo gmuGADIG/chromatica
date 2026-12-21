@@ -3,8 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://cpd6f8tn8gge0" path="res://character/enemy/ground_enemy/ground_enemy.tscn" id="1_o7s8o"]
 [ext_resource type="Script" uid="uid://dpycpw5v7bvgb" path="res://character/enemy/ground_enemy/hermit_crab/hermit_crab.gd" id="2_de576"]
 [ext_resource type="SpriteFrames" uid="uid://plc0xnid67tt" path="res://character/enemy/ground_enemy/hermit_crab/hermit_crab.tres" id="3_5hdj6"]
+[ext_resource type="Shader" uid="uid://doi57ygd8jjm2" path="res://systems/desaturation/desaturation_hsv.gdshader" id="3_fecx5"]
 [ext_resource type="Script" uid="uid://d35a43ynho3td" path="res://character/enemy/ground_enemy/hermit_crab/special_enemy_hitbox.gd" id="4_eq7ns"]
 [ext_resource type="Script" uid="uid://cfpmjv5rbi8qo" path="res://character/enemy/enemy_hurtbox.gd" id="4_jy5oj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kxck0"]
+shader = ExtResource("3_fecx5")
+shader_parameter/lighten_modifier = 0.0
+shader_parameter/red_scale = 0.0
+shader_parameter/yellow_scale = 0.0
+shader_parameter/blue_scale = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy5oj"]
 size = Vector2(300, 162)
@@ -34,6 +42,7 @@ clam_duration = 3.0
 arrive_distance = 400.0
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1125582819]
+material = SubResource("ShaderMaterial_kxck0")
 position = Vector2(0, -200)
 sprite_frames = ExtResource("3_5hdj6")
 animation = &"shove"
