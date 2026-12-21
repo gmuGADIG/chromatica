@@ -1,6 +1,8 @@
 extends Area2D
 class_name PlayerHitbox
 
+@export var player : Player
+
 @export var health_component : HealthComponent
 @export var invuln_component : InvulnComponent
 @export var paintguard_component : PaintGuardComponent
@@ -15,6 +17,7 @@ func hit(damage_info : DamageInfo) -> void:
 		return
 	if health_component.hp <= 0:
 		return
+	if player.in_state([player.State.SLAM]): return
 	health_component.hurt(damage_info.damage)
 	invuln_component.activate()
 	

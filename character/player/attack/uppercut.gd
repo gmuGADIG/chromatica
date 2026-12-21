@@ -40,7 +40,6 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if player.state != Player.State.UPPERCUT:
-		##TODO: Add uppercut cooldown timer
 		if player.is_on_floor() and uppercut_cooldown_timer.is_stopped():
 			can_uppercut = true
 		return
