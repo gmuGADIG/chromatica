@@ -2,8 +2,6 @@ extends Node
 
 static var DEBUG_UNLOCK_ALL : bool = false
 
-signal unlocked_item(item : Unlockable)
-
 # enum that contains all possible unlocks
 # will need to be updated will the unlocks in the game
 enum Unlockable {
@@ -30,6 +28,7 @@ var beads_collected : Dictionary[Bead.BeadType,int] = {
 }
 
 signal collected_bead(bead : Bead.BeadType, new_amount : int)
+signal unlocked_item(unlock : Unlockable)
 
 func _ready() -> void:
 	unlock(Unlockable.RED_COLOR)

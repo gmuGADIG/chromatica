@@ -64,7 +64,7 @@ var last_horizontal_direction : float = 1.0
 
 func _input(event: InputEvent) -> void:
 
-	if not player.in_state([ Player.State.NONE, Player.State.BRUSH_SWING ]):
+	if not player.in_state([ Player.State.NONE, Player.State.BRUSH_SWING]):
 		return
 
 	##Jump Inputs
@@ -92,11 +92,10 @@ func _physics_process(delta: float) -> void:
 	var lock_input : bool = (
 			not player.in_state([
 					Player.State.NONE,
-					Player.State.BRUSH_SWING,
+					Player.State.BRUSH_SWING
 			])
 			or Dialogue.is_playing()
 	)
-	
 	if not player.is_on_floor():
 		apply_gravity(delta)
 	
@@ -128,7 +127,9 @@ func _physics_process(delta: float) -> void:
 	if player.in_state([
 			Player.State.NONE,
 			Player.State.BRUSH_SWING,
-			Player.State.HEALING
+			Player.State.HEALING,
+			Player.State.DAMAGED,
+			Player.State.DEAD
 	]):
 		player.move_and_slide()
 	
@@ -205,6 +206,7 @@ func jump() -> bool:
 	coyote_jump_eligible = false
 	coyote_jump_timer.stop()
 	jump_buffer_timer.stop()
+	$JumpSound.play()
 	return true
 
 # Handle walljump.	
@@ -216,9 +218,25 @@ func walljump() -> bool:
 	player.velocity.x = - walljump_velocity.x * last_horizontal_direction #multiply by last horizontal direction to jump away from wall
 	can_early_jump_release = true
 	coyote_walljump_timer.stop()
+	$JumpSound.play()
 	return true
 
 func early_release() -> void:
 	if can_early_jump_release and player.velocity.y < 0:
 		player.velocity.y *= early_jump_release_multiplier
 		can_early_jump_release = false
+	
+func _on_player_hitbox_player_hit(knockback: Vector2) -> void:
+	
+		
+	print("damaged")
+	player.velocity.x = knockback.x
+	player.velocity.y = -1200
+	
+	if player.state == Player.State.DEAD:
+		return
+	
+	player.state = Player.State.DAMAGED
+	await get_tree().create_timer(0.5).timeout
+	print("undamaged")
+	player.state = Player.State.NONE

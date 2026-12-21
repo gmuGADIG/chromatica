@@ -1,5 +1,6 @@
 extends Node2D
 
+@export var ignore_room_bounds : bool
 
 @export var player_movement : PlayerMovement
 @export var player : Player
@@ -18,6 +19,9 @@ func _ready() -> void:
 	world.room_changed.connect(_update_camera_bounds)
 	
 func _update_camera_bounds() -> void:
+	if ignore_room_bounds:
+		return
+	
 	var current_room : LDTKLevel = world.get_current_room()
 	camera.limit_left = roundi(current_room.global_position.x)
 	camera.limit_top = roundi(current_room.global_position.y)

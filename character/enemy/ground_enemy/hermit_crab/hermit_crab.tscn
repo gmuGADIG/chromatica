@@ -3,8 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://cpd6f8tn8gge0" path="res://character/enemy/ground_enemy/ground_enemy.tscn" id="1_o7s8o"]
 [ext_resource type="Script" uid="uid://dpycpw5v7bvgb" path="res://character/enemy/ground_enemy/hermit_crab/hermit_crab.gd" id="2_de576"]
 [ext_resource type="SpriteFrames" uid="uid://plc0xnid67tt" path="res://character/enemy/ground_enemy/hermit_crab/hermit_crab.tres" id="3_5hdj6"]
+[ext_resource type="Shader" uid="uid://doi57ygd8jjm2" path="res://systems/desaturation/desaturation_hsv.gdshader" id="3_fecx5"]
 [ext_resource type="Script" uid="uid://d35a43ynho3td" path="res://character/enemy/ground_enemy/hermit_crab/special_enemy_hitbox.gd" id="4_eq7ns"]
 [ext_resource type="Script" uid="uid://cfpmjv5rbi8qo" path="res://character/enemy/enemy_hurtbox.gd" id="4_jy5oj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kxck0"]
+shader = ExtResource("3_fecx5")
+shader_parameter/lighten_modifier = 0.0
+shader_parameter/red_scale = 0.0
+shader_parameter/yellow_scale = 0.0
+shader_parameter/blue_scale = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy5oj"]
 size = Vector2(300, 162)
@@ -34,12 +42,12 @@ clam_duration = 3.0
 arrive_distance = 400.0
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1125582819]
+material = SubResource("ShaderMaterial_kxck0")
 position = Vector2(0, -200)
 sprite_frames = ExtResource("3_5hdj6")
 animation = &"shove"
 frame = 4
 frame_progress = 1.0
-flip_h = false
 
 [node name="EnemyHitbox" parent="." index="2" unique_id=1147118622]
 script = ExtResource("4_eq7ns")
@@ -50,17 +58,7 @@ shape = SubResource("RectangleShape2D_jy5oj")
 [node name="CollisionShape2D" parent="." index="6" unique_id=1367315384]
 shape = SubResource("RectangleShape2D_jy5oj")
 
-[node name="EnemyHurtbox" type="Area2D" parent="." index="11" unique_id=127747995]
-collision_layer = 0
-collision_mask = 3
-script = ExtResource("4_jy5oj")
-metadata/_custom_type_script = "uid://cfpmjv5rbi8qo"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" index="0" unique_id=2113707596]
-position = Vector2(0, -81)
-shape = SubResource("RectangleShape2D_jy5oj")
-
-[node name="ClawParticles" type="CPUParticles2D" parent="." index="12" unique_id=1825899575]
+[node name="ClawParticles" type="CPUParticles2D" parent="." index="11" unique_id=1825899575]
 position = Vector2(288, 0)
 emitting = false
 amount = 15
@@ -77,7 +75,7 @@ initial_velocity_max = 400.0
 angular_velocity_min = -180.0
 angular_velocity_max = 180.0
 
-[node name="ClawHurtbox" type="Area2D" parent="." index="13" unique_id=346121401]
+[node name="ClawHurtbox" type="Area2D" parent="." index="12" unique_id=346121401]
 position = Vector2(288, -32)
 collision_layer = 0
 collision_mask = 3
@@ -87,5 +85,8 @@ metadata/_custom_type_script = "uid://cfpmjv5rbi8qo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClawHurtbox" index="0" unique_id=1960365544]
 shape = SubResource("RectangleShape2D_eq7ns")
+
+[node name="CollisionShape2D" parent="EnemyHurtbox" parent_id_path=PackedInt32Array(1753290541) index="0" unique_id=688316632]
+shape = SubResource("RectangleShape2D_jy5oj")
 
 [connection signal="on_possible_hit" from="EnemyHitbox" to="." method="_on_possible_hit"]

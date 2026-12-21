@@ -6,11 +6,11 @@ class_name PlayerBrush
 @export_group("Attack Properties")
 @export var brush_damage : int
 @export var brush_recovery : float = 0.2
+@export var paint_hit_particles : PaintHitParticles
 
 func _ready() -> void:
-	hurtbox.enemy_hit.connect(func(enemy: EnemyHitbox) -> void:
-		enemy.hit(DamageInfo.new(brush_damage,player.paint_selector.current_color))
-	)
+	pass
+	hurtbox.enemy_hit.connect(hit)
 	#hurtbox.
 
 func _input(event: InputEvent):
@@ -37,3 +37,13 @@ func swing_brush(dir : Vector2) -> void:
 		func() -> void:
 			player.state = Player.State.NONE
 	)
+
+func hit(enemy: EnemyHitbox) -> void:
+	enemy.hit(DamageInfo.new(brush_damage,player.paint_selector.current_color))
+	
+	paint_hit_particles.create(
+		enemy.global_position,
+		global_position.direction_to(enemy.global_position),
+		player.paint_selector.current_color
+	)
+	

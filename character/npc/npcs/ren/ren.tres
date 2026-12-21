@@ -9,4 +9,5 @@ script = ExtResource("1_a3vko")
 name = "Ren"
 world_sprite = ExtResource("3_1bagm")
 portrait_sprite = ExtResource("1_4ai0n")
+voice_pitch = 2.0
 metadata/_custom_type_script = "uid://c3elg5rqdh6gq"

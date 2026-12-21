@@ -7,13 +7,6 @@ class_name RangedAttack
 @export var launch_arc_compensation: float = 4.0
 @export var cooldown_timer: Timer
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
 
 #buffer, implement later
 
@@ -45,5 +38,5 @@ func do_shoot() -> bool:
 	
 	
 	new_projectile.velocity = direction * launch_speed + Vector2(0, -new_projectile.projectile_gravity / launch_arc_compensation)
-	
+	new_projectile.color = player.paint_selector.current_color
 	return true

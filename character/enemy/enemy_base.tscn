@@ -3,9 +3,20 @@
 [ext_resource type="Script" uid="uid://dauhl2ddt85s5" path="res://character/enemy/enemy.gd" id="1_l7srf"]
 [ext_resource type="PackedScene" uid="uid://bvryli3jm4n8u" path="res://ui/colorable/colorable_ui.tscn" id="2_th2e7"]
 [ext_resource type="Script" uid="uid://rbki0mvel4rg" path="res://character/enemy/enemy_hitbox.gd" id="3_th2e7"]
+[ext_resource type="Shader" uid="uid://doi57ygd8jjm2" path="res://systems/desaturation/desaturation_hsv.gdshader" id="3_yvg5c"]
 [ext_resource type="Script" uid="uid://dofc8aut25pg5" path="res://character/health_component.gd" id="5_c2jqc"]
 [ext_resource type="Script" uid="uid://diph7secwmb53" path="res://world/colorable/colorable_component.gd" id="6_7yrdy"]
 [ext_resource type="Script" uid="uid://c0xl5sayceyek" path="res://character/enemy/enemy_healthbar.gd" id="6_l7srf"]
+[ext_resource type="Script" uid="uid://cjn45v0f1geas" path="res://character/enemy/health_desaturation.gd" id="8_c2jqc"]
+[ext_resource type="Script" uid="uid://cfpmjv5rbi8qo" path="res://character/enemy/enemy_hurtbox.gd" id="8_th2e7"]
+[ext_resource type="PackedScene" uid="uid://bj0le6ghuysk0" path="res://systems/desaturation/desaturation_component.tscn" id="8_yvg5c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yvg5c"]
+shader = ExtResource("3_yvg5c")
+shader_parameter/lighten_modifier = 0.0
+shader_parameter/red_scale = 0.0
+shader_parameter/yellow_scale = 0.0
+shader_parameter/blue_scale = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l7srf"]
 
@@ -23,13 +34,14 @@ _data = {
 &"idle": SubResource("Animation_l7srf")
 }
 
-[node name="EnemyBase" type="CharacterBody2D" unique_id=43181616 node_paths=PackedStringArray("health_component", "hitbox", "health_bar", "colorable_component", "sprite")]
+[node name="EnemyBase" type="CharacterBody2D" unique_id=43181616 node_paths=PackedStringArray("health_component", "hitbox", "health_bar", "colorable_component", "hurtbox", "sprite")]
 collision_layer = 0
 script = ExtResource("1_l7srf")
 health_component = NodePath("HealthComponent")
 hitbox = NodePath("EnemyHitbox")
 health_bar = NodePath("HealthBar")
 colorable_component = NodePath("ColorableComponent")
+hurtbox = NodePath("EnemyHurtbox")
 sprite = NodePath("AnimatedSprite2D")
 
 [node name="ColorableUI" parent="." unique_id=1819435004 node_paths=PackedStringArray("colorable_component") instance=ExtResource("2_th2e7")]
@@ -40,6 +52,7 @@ offset_bottom = -210.0
 colorable_component = NodePath("../ColorableComponent")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1125582819]
+material = SubResource("ShaderMaterial_yvg5c")
 position = Vector2(0, -224)
 sprite_frames = SubResource("SpriteFrames_l7srf")
 
@@ -82,3 +95,24 @@ shape = SubResource("RectangleShape2D_l7srf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2132311636]
 libraries/ = SubResource("AnimationLibrary_h3dsv")
+
+[node name="HealthDesaturation" type="Node" parent="." unique_id=1573909248 node_paths=PackedStringArray("health", "desat_component")]
+script = ExtResource("8_c2jqc")
+health = NodePath("../HealthComponent")
+desat_component = NodePath("../DesaturationComponent")
+
+[node name="EnemyHurtbox" type="Area2D" parent="." unique_id=1753290541]
+position = Vector2(0, -81)
+script = ExtResource("8_th2e7")
+metadata/_custom_type_script = "uid://cfpmjv5rbi8qo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=688316632]
+shape = SubResource("RectangleShape2D_d0bka")
+
+[node name="DesaturationComponent" parent="." unique_id=2088411467 node_paths=PackedStringArray("targets") instance=ExtResource("8_yvg5c")]
+targets = [NodePath("../AnimatedSprite2D")]
+red_scale = 0.0
+yellow_scale = 0.0
+blue_scale = 0.0
+
+[connection signal="health_changed" from="HealthComponent" to="DesaturationComponent" method="_on_health_component_health_changed"]

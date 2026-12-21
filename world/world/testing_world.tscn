@@ -5,44 +5,132 @@
 [ext_resource type="PackedScene" uid="uid://bif21brffqw05" path="res://character/enemy/ground_enemy/lizard/lizard.tscn" id="2_n61ly"]
 [ext_resource type="Resource" uid="uid://bq5pmf1jk7dun" path="res://character/npc/npcs/temp/garonic.tres" id="3_hjby2"]
 [ext_resource type="PackedScene" uid="uid://b5tujrjhal74k" path="res://character/enemy/ground_enemy/hermit_crab/hermit_crab.tscn" id="4_ltgpm"]
+[ext_resource type="Resource" uid="uid://u7dfalum0q8c" path="res://character/npc/npcs/beebo/beebo.tres" id="5_ltgpm"]
 [ext_resource type="Resource" uid="uid://b6rpc2vh3bxsl" path="res://character/npc/npcs/ren/ren.tres" id="5_p5yow"]
 [ext_resource type="PackedScene" uid="uid://byyspl5sf8uhg" path="res://character/enemy/carpenter_bee/carpenter_bee.tscn" id="6_p5yow"]
 [ext_resource type="PackedScene" uid="uid://celweuiliojoc" path="res://world/colorable/WindPlant/wind_plant.tscn" id="8_n61ly"]
-[ext_resource type="PackedScene" uid="uid://c6ob4a5w3riaf" path="res://pickup/paint_bucket/paint_bucket.tscn" id="8_wnpta"]
+[ext_resource type="Resource" uid="uid://b4qyqurveaq42" path="res://character/npc/npcs/sorceress/sorceress.tres" id="11_j328r"]
+[ext_resource type="Resource" uid="uid://crew83q7lkmu4" path="res://character/npc/npcs/farmer/farmer.tres" id="11_o17l2"]
+[ext_resource type="PackedScene" uid="uid://crg1307tdbg2f" path="res://character/enemy/ground_enemy/phalanx_bees/phalanx_bees.tscn" id="13_m6qex"]
+[ext_resource type="PackedScene" uid="uid://gvq8o64pbrwt" path="res://pickup/pickup_progression.tscn" id="15_7jkkn"]
+[ext_resource type="Script" uid="uid://xcckxpf4f6yl" path="res://audio/music/room_music/room_music.gd" id="20_music"]
+[ext_resource type="Resource" uid="uid://bhn45bb05ppfv" path="res://audio/music/songs/village_theme.tres" id="21_village"]
+[ext_resource type="Resource" uid="uid://oeed8glry5we" path="res://audio/music/songs/blue_domain_desaturated.tres" id="22_blue_desaturated"]
+[ext_resource type="Resource" uid="uid://blp0w8a55xmwx" path="res://audio/music/songs/blue_domain_saturated.tres" id="22_blue_saturated"]
+[ext_resource type="Resource" uid="uid://bp50hfpyhablt" path="res://audio/music/songs/red_domain_desaturated.tres" id="22_red_desaturated"]
+[ext_resource type="Resource" uid="uid://bwhm2p3oddqk2" path="res://audio/music/songs/red_domain_saturated.tres" id="22_red_saturated"]
+[ext_resource type="Resource" uid="uid://baqhwsdrdvmo5" path="res://audio/music/songs/yellow_domain_desaturated.tres" id="22_yellow_desaturated"]
+[ext_resource type="Resource" uid="uid://pa25dlhfy8tf" path="res://audio/music/songs/yellow_domain_saturated.tres" id="22_yellow_saturated"]
+[ext_resource type="Script" uid="uid://cses80ngofjr3" path="res://audio/music/room_music/domain_music.gd" id="23_domain"]
+[ext_resource type="AudioStream" uid="uid://cn85koa1qu2yc" path="res://audio/music/stingers/color_unlock_stinger.ogg" id="24_stinger"]
+[ext_resource type="PackedScene" uid="uid://c6ob4a5w3riaf" path="res://pickup/paint_bucket/paint_bucket.tscn" id="24_u55hy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n61ly"]
-size = Vector2(164, 256)
+[sub_resource type="Resource" id="DomainMusic_red"]
+script = ExtResource("23_domain")
+room_prefix = "RedDomain_"
+saturated = ExtResource("22_red_saturated")
+desaturated = ExtResource("22_red_desaturated")
+
+[sub_resource type="Resource" id="DomainMusic_yellow"]
+script = ExtResource("23_domain")
+room_prefix = "YellowDomain_"
+color = 1
+saturated = ExtResource("22_yellow_saturated")
+desaturated = ExtResource("22_yellow_desaturated")
+
+[sub_resource type="Resource" id="DomainMusic_blue"]
+script = ExtResource("23_domain")
+room_prefix = "BlueDomain_"
+color = 2
+saturated = ExtResource("22_blue_saturated")
+desaturated = ExtResource("22_blue_desaturated")
 
 [node name="World" unique_id=1762502460 instance=ExtResource("1_yd5ur")]
+region_folder_name = "TestWorld"
 
-[node name="CollisionShape2D" parent="Player/Attacks/Uppercut/PlayerHurtbox" parent_id_path=PackedInt32Array(1162272003, 2122688073) index="0" unique_id=1886765406]
-shape = SubResource("RectangleShape2D_n61ly")
-
-[node name="Npc" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
-position = Vector2(2824, 2720)
+[node name="Garonic" parent="." index="2" unique_id=1970945136 instance=ExtResource("2_dthq0")]
+position = Vector2(-1122, 1811)
 npc_data = ExtResource("3_hjby2")
 dialogue_csv = "res://systems/dialogue/data/garf.csv"
 
-[node name="Npc2" parent="." index="3" unique_id=1484437760 instance=ExtResource("2_dthq0")]
-position = Vector2(2516, 2704)
+[node name="Ren" parent="." index="3" unique_id=1484437760 instance=ExtResource("2_dthq0")]
+position = Vector2(1207, 2704)
 npc_data = ExtResource("5_p5yow")
 dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
-[node name="CarpenterBee" parent="." index="4" unique_id=615538230 instance=ExtResource("6_p5yow")]
-position = Vector2(1198, 2394)
+[node name="Sorceress" parent="." index="4" unique_id=1895689378 instance=ExtResource("2_dthq0")]
+position = Vector2(2206, 2706)
+npc_data = ExtResource("11_j328r")
+dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
-[node name="Pickup" parent="." index="5" unique_id=1498291215 instance=ExtResource("8_wnpta")]
-position = Vector2(3392, 2792)
+[node name="Beebo" parent="." index="5" unique_id=290295400 instance=ExtResource("2_dthq0")]
+position = Vector2(4911, 2695)
+npc_data = ExtResource("5_ltgpm")
+dialogue_csv = "res://systems/dialogue/data/ren.csv"
 
-[node name="WindPlant" parent="." index="6" unique_id=528316572 instance=ExtResource("8_n61ly")]
-position = Vector2(4038, 2818)
+[node name="Farmer" parent="." index="6" unique_id=1873880295 instance=ExtResource("2_dthq0")]
+position = Vector2(2979, 2868)
+npc_data = ExtResource("11_o17l2")
+dialogue_csv = "res://systems/dialogue/data/test_dialogue_cutscene.csv"
 
-[node name="Lizard" parent="." index="7" unique_id=43181616 instance=ExtResource("2_n61ly")]
-position = Vector2(7144, 2560)
+[node name="WindPlant" parent="." index="7" unique_id=528316572 instance=ExtResource("8_n61ly")]
+position = Vector2(-296, 2818)
 
-[node name="HermitCrab" parent="." index="8" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
-position = Vector2(1576, 2816)
+[node name="CarpenterBee" parent="." index="8" unique_id=615538230 instance=ExtResource("6_p5yow")]
+position = Vector2(8037, 2285)
 
-[editable path="Player"]
-[editable path="Player/PlayerHitbox"]
-[editable path="CanvasLayer/Hud"]
+[node name="CarpenterBee2" parent="." index="9" unique_id=1156915259 instance=ExtResource("6_p5yow")]
+position = Vector2(13769, 2285)
+
+[node name="CarpenterBee3" parent="." index="10" unique_id=2039088602 instance=ExtResource("6_p5yow")]
+position = Vector2(12794, 2285)
+
+[node name="CarpenterBee4" parent="." index="11" unique_id=1129248329 instance=ExtResource("6_p5yow")]
+position = Vector2(29837, 98)
+
+[node name="Lizard" parent="." index="12" unique_id=43181616 instance=ExtResource("2_n61ly")]
+position = Vector2(-570, 2816)
+
+[node name="Lizard2" parent="." index="13" unique_id=1107821062 instance=ExtResource("2_n61ly")]
+position = Vector2(15139, 2816)
+
+[node name="HermitCrab" parent="." index="14" unique_id=1546083802 instance=ExtResource("4_ltgpm")]
+position = Vector2(6232, 2816)
+
+[node name="PhalanxBees" parent="." index="15" unique_id=2006609887 instance=ExtResource("13_m6qex")]
+position = Vector2(9172, 2816)
+
+[node name="PhalanxBees2" parent="." index="16" unique_id=1810578490 instance=ExtResource("13_m6qex")]
+position = Vector2(13040, 2816)
+
+[node name="PhalanxBees3" parent="." index="17" unique_id=1720792857 instance=ExtResource("13_m6qex")]
+position = Vector2(11827, 2816)
+
+[node name="RoomMusic" type="Node" parent="." index="18" unique_id=1043582045 node_paths=PackedStringArray("world")]
+script = ExtResource("20_music")
+world = NodePath("..")
+default_song = ExtResource("21_village")
+domains = Array[ExtResource("23_domain")]([SubResource("DomainMusic_red"), SubResource("DomainMusic_yellow"), SubResource("DomainMusic_blue")])
+unlock_stinger = ExtResource("24_stinger")
+
+[node name="PickupProgression" parent="." index="19" unique_id=1752967350 instance=ExtResource("15_7jkkn")]
+modulate = Color(0, 0.4453749, 0.7438017, 1)
+position = Vector2(1689, 2815)
+item = 2
+
+[node name="PickupProgression2" parent="." index="20" unique_id=1954065607 instance=ExtResource("15_7jkkn")]
+modulate = Color(1, 0.85, 0, 1)
+position = Vector2(4338, 2815)
+item = 1
+
+[node name="Pickup" parent="." index="21" unique_id=1498291215 instance=ExtResource("24_u55hy")]
+position = Vector2(471, 2670)
+
+[node name="Pickup2" parent="." index="22" unique_id=1562256273 instance=ExtResource("24_u55hy")]
+position = Vector2(973, 2235)
+
+[node name="Pickup3" parent="." index="23" unique_id=787193617 instance=ExtResource("24_u55hy")]
+position = Vector2(717, 2454)
+
+[node name="Pickup4" parent="." index="24" unique_id=1784601861 instance=ExtResource("24_u55hy")]
+position = Vector2(508, 2194)

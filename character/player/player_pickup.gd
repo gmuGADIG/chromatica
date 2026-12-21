@@ -10,5 +10,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if area is PaintBucket:
 		paint_bucket_storage.add_paint_bucket()
 		area.pickup()
+		$PickupSound.play()
 	elif area is Pickup:
 		area.pickup()
+		$PickupSound.play()

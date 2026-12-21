@@ -12,6 +12,7 @@ class_name NPC
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	_on_npc_data_updated()
 	dialogue_starter.dialogue_csv = dialogue_csv
 	dialogue_starter.dialogue = CSVParser.parse_dialogue(dialogue_csv)
