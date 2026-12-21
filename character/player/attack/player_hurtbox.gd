@@ -81,8 +81,6 @@ func end_attack() -> void:
 	finished.emit()
 
 func _on_area_entered(area: Area2D) -> void:
-#	if hit_things.has(area):
-#		return
 	if area is EnemyHitbox:
 		enemy_hit.emit(area)
 		hit_things.append(area)
