@@ -38,5 +38,5 @@ func do_shoot() -> bool:
 	
 	
 	new_projectile.velocity = direction * launch_speed + Vector2(0, -new_projectile.projectile_gravity / launch_arc_compensation)
-	
+	new_projectile.color = player.paint_selector.current_color
 	return true

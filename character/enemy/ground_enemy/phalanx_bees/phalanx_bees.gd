@@ -41,6 +41,7 @@ var state : State = State.PATROL:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
+	if Engine.is_editor_hint(): return
 	health_component.health_lost.connect(_on_take_damage)
 	colorable_component.combo_triggered.connect(on_combo)
 	##back_player_ray.target_position.x = -facing_dir * player_sight_distance
@@ -58,6 +59,7 @@ func can_see_player() -> bool:
 	return false
 
 func _update_facing_direction() -> void:
+	if Engine.is_editor_hint(): return
 	back_player_ray.target_position.x = (-1) * facing_dir * player_sight_distance
 	super._update_facing_direction()
 

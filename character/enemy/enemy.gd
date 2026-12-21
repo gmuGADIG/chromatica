@@ -67,7 +67,7 @@ func _ready() -> void:
 		printerr("No Health component!")
 	if hurtbox == null:
 		printerr("No hurtbox!")
-	
+	if Engine.is_editor_hint(): return
 	health_component.health_depleted.connect(become_friendly)
 	hurtbox.knockback_force = knockback_force
 

@@ -82,8 +82,7 @@ func _on_area_entered(area: Area2D) -> void:
 #	if hit_things.has(area):
 #		return
 	if area is EnemyHitbox:
-		#enemy_hit.emit(area)
-		area.hit(DamageInfo.new(1, Paint.Hue.RED))
+		enemy_hit.emit(area)
 		hit_things.append(area)
 	if area is ObjectHitbox:
 		area.hit(DamageInfo.new(1, Paint.Hue.RED))
@@ -91,5 +90,6 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _update_hurtbox_shape() -> void:
+	if Engine.is_editor_hint(): return
 	collision_shape.shape.size = hurtbox_shape
 	collision_shape.position = offset

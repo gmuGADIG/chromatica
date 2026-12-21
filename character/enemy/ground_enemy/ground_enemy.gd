@@ -123,6 +123,7 @@ func accelerate_toward(target_velocity: float, delta: float) -> void:
 		velocity.x = move_toward(velocity.x, target_velocity, acceleration * delta)
 
 func _update_facing_direction() -> void:
+	if Engine.is_editor_hint(): return
 	wall_ray.target_position.x = facing_dir * halt_distance
 	platform_ray.position.x = facing_dir * halt_distance
 	player_ray.target_position.x = facing_dir * player_sight_distance
