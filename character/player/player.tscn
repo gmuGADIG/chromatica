@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://cdb35ekubf0cq" path="res://character/player/death/player_death.gd" id="26_ecpu6"]
 [ext_resource type="Script" uid="uid://btvuer81245c0" path="res://ui/screen_vignette/vignette.gd" id="27_4u7af"]
 [ext_resource type="PackedScene" uid="uid://clra6nv8aoo0u" path="res://ui/hud/hud.tscn" id="31_r212m"]
+[ext_resource type="Texture2D" uid="uid://bdwb3wqmi5rxw" path="res://temp/temp_art/ui/paint_bucket_temp.png" id="35_vhygx"]
 [ext_resource type="AudioStream" uid="uid://yt1ugvtvfk0f" path="res://audio/sfx/jump.ogg" id="40_jumpsfx"]
 [ext_resource type="AudioStream" uid="uid://du31qyfnmvdit" path="res://audio/sfx/pickup_01.ogg" id="41_pickup1"]
 [ext_resource type="AudioStream" uid="uid://cp2v82vga5oll" path="res://audio/sfx/pickup_02.ogg" id="42_pickup2"]
@@ -358,13 +359,17 @@ metadata/_custom_type_script = "uid://btvuer81245c0"
 
 [node name="Hud" parent="CanvasLayer" unique_id=916575799 instance=ExtResource("31_r212m")]
 
-[node name="PlayerColorUI" parent="CanvasLayer/Hud" index="0" unique_id=1714647978 node_paths=PackedStringArray("player_paint_selector")]
-player_paint_selector = NodePath("../../../ColorSelectionComponent")
+[node name="PlayerHealthUI" parent="CanvasLayer/Hud/VBoxContainer" parent_id_path=PackedInt32Array(916575799, 428477502) index="0" unique_id=1286990881 node_paths=PackedStringArray("player_health")]
+player_health = NodePath("../../../../PlayerHealthComponent")
 
-[node name="PlayerHealthUI" parent="CanvasLayer/Hud" index="1" unique_id=1286990881 node_paths=PackedStringArray("player_health")]
-player_health = NodePath("../../../PlayerHealthComponent")
+[node name="PaintBucketUI" parent="CanvasLayer/Hud/VBoxContainer" parent_id_path=PackedInt32Array(916575799, 428477502) index="1" unique_id=445585208 node_paths=PackedStringArray("player_paint_bucket_storage")]
+player_paint_bucket_storage = NodePath("../../../../PaintBucketStorage")
+paint_bucket_icon = ExtResource("35_vhygx")
 
-[node name="PauseMenu" parent="CanvasLayer/Hud" index="2" unique_id=2066635479 node_paths=PackedStringArray("player")]
+[node name="PlayerColorUI" parent="CanvasLayer/Hud/VBoxContainer" parent_id_path=PackedInt32Array(916575799, 428477502) index="2" unique_id=1714647978 node_paths=PackedStringArray("player_paint_selector")]
+player_paint_selector = NodePath("../../../../ColorSelectionComponent")
+
+[node name="PauseMenu" parent="CanvasLayer/Hud" index="1" unique_id=2066635479 node_paths=PackedStringArray("player")]
 player = NodePath("../../..")
 
 [connection signal="player_hit" from="PlayerHitbox" to="PlayerMovement" method="_on_player_hitbox_player_hit"]
