@@ -1600,8 +1600,8 @@
 				"identifier": "BlueDomain_Level1",
 				"iid": "5564b330-bde0-11f1-959f-179d63fe71d9",
 				"uid": 13001,
-				"worldX": 13952,
-				"worldY": 3328,
+				"worldX": 14464,
+				"worldY": 6528,
 				"worldDepth": 0,
 				"pxWid": 6144,
 				"pxHei": 4736,
@@ -1617,7 +1617,7 @@
 				"externalRelPath": "chromatica/BlueDomain_Level1.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "dir": "n" }, { "levelIid": "754252f0-bde0-11f1-b683-cdf370cdfdde", "dir": "n" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "n" }, { "levelIid": "7aff49a0-bde0-11f1-b683-15996a95df01", "dir": "n" } ]
+				"__neighbours": []
 			},
 			{
 				"identifier": "BlueDomain_Level2",
@@ -1698,8 +1698,8 @@
 				"identifier": "YellowDomain_Level0",
 				"iid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b",
 				"uid": 19,
-				"worldX": 21120,
-				"worldY": -512,
+				"worldX": 18176,
+				"worldY": -8832,
 				"worldDepth": 0,
 				"pxWid": 6784,
 				"pxHei": 1920,
@@ -1715,7 +1715,7 @@
 				"externalRelPath": "chromatica/YellowDomain_Level0.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "95217330-bde0-11f1-aa76-9d59260e0377", "dir": "s" }, { "levelIid": "f0f7bff0-bde0-11f1-9329-ed8bd46a91fa", "dir": "e" } ]
+				"__neighbours": [{ "levelIid": "02f160d0-bde0-11f1-9542-d94065251b57", "dir": "w" }]
 			},
 			{
 				"identifier": "YellowDomain_Level1",
@@ -1738,7 +1738,7 @@
 				"externalRelPath": "chromatica/YellowDomain_Level1.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "dir": "n" }, { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "e" }, { "levelIid": "7ce23a70-bde0-11f1-b683-f19e4ce3b01e", "dir": "w" } ]
+				"__neighbours": [ { "levelIid": "d4b92270-bde0-11f1-aa76-9da092505e8f", "dir": "e" }, { "levelIid": "7ce23a70-bde0-11f1-b683-f19e4ce3b01e", "dir": "w" } ]
 			},
 			{
 				"identifier": "YellowDomain_Level2",
@@ -1807,7 +1807,7 @@
 				"externalRelPath": "chromatica/YellowDomain_Level4.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "dir": "w" }, { "levelIid": "3f96a960-bde0-11f1-9329-6dc6e52d49a7", "dir": "e" } ]
+				"__neighbours": [{ "levelIid": "3f96a960-bde0-11f1-9329-6dc6e52d49a7", "dir": "e" }]
 			},
 			{
 				"identifier": "YellowDomain_Level5",
@@ -1945,7 +1945,7 @@
 				"externalRelPath": "chromatica/YellowDomain_Level10.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": []
+				"__neighbours": [{ "levelIid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "dir": "e" }]
 			},
 			{
 				"identifier": "Level_2",
@@ -2014,7 +2014,7 @@
 				"externalRelPath": "chromatica/TestWorld_Level17.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "5564b330-bde0-11f1-959f-179d63fe71d9", "dir": "s" }, { "levelIid": "394a8610-96d0-11f1-93be-9b3cf3013799", "dir": "w" }, { "levelIid": "754252f0-bde0-11f1-b683-cdf370cdfdde", "dir": "e" } ]
+				"__neighbours": [ { "levelIid": "394a8610-96d0-11f1-93be-9b3cf3013799", "dir": "w" }, { "levelIid": "754252f0-bde0-11f1-b683-cdf370cdfdde", "dir": "e" } ]
 			},
 			{
 				"identifier": "TestWorld_Level18",
@@ -2037,7 +2037,7 @@
 				"externalRelPath": "chromatica/TestWorld_Level18.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "5564b330-bde0-11f1-959f-179d63fe71d9", "dir": "s" }, { "levelIid": "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "dir": "w" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "e" } ]
+				"__neighbours": [ { "levelIid": "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "dir": "w" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "e" } ]
 			},
 			{
 				"identifier": "TestWorld_Level19",
@@ -2060,7 +2060,7 @@
 				"externalRelPath": "chromatica/TestWorld_Level19.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "5564b330-bde0-11f1-959f-179d63fe71d9", "dir": "s" }, { "levelIid": "754252f0-bde0-11f1-b683-cdf370cdfdde", "dir": "w" }, { "levelIid": "7aff49a0-bde0-11f1-b683-15996a95df01", "dir": "e" } ]
+				"__neighbours": [ { "levelIid": "754252f0-bde0-11f1-b683-cdf370cdfdde", "dir": "w" }, { "levelIid": "7aff49a0-bde0-11f1-b683-15996a95df01", "dir": "e" } ]
 			},
 			{
 				"identifier": "TestWorld_Level20",
@@ -2083,7 +2083,7 @@
 				"externalRelPath": "chromatica/TestWorld_Level20.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "5564b330-bde0-11f1-959f-179d63fe71d9", "dir": "s" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "w" }, { "levelIid": "7ce23a70-bde0-11f1-b683-f19e4ce3b01e", "dir": "e" } ]
+				"__neighbours": [ { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "w" }, { "levelIid": "7ce23a70-bde0-11f1-b683-f19e4ce3b01e", "dir": "e" } ]
 			},
 			{
 				"identifier": "TestWorld_Level21",
@@ -2106,7 +2106,7 @@
 				"externalRelPath": "chromatica/TestWorld_Level21.ldtkl",
 				"fieldInstances": [],
 				"layerInstances": null,
-				"__neighbours": [ { "levelIid": "ea1878b1-bde0-11f1-a54d-6b0017a59a3b", "dir": "o" }, { "levelIid": "95217330-bde0-11f1-aa76-9d59260e0377", "dir": "e" }, { "levelIid": "7aff49a0-bde0-11f1-b683-15996a95df01", "dir": "w" } ]
+				"__neighbours": [ { "levelIid": "95217330-bde0-11f1-aa76-9d59260e0377", "dir": "e" }, { "levelIid": "7aff49a0-bde0-11f1-b683-15996a95df01", "dir": "w" } ]
 			},
 			{
 				"identifier": "RedDomain_Level0",
