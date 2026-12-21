@@ -12,7 +12,7 @@
 	"iid": "394a8610-96d0-11f1-93be-9b3cf3013799",
 	"uid": 9,
 	"worldX": 5248,
-	"worldY": -1920,
+	"worldY": -14720,
 	"worldDepth": 0,
 	"pxWid": 7296,
 	"pxHei": 5248,
@@ -376,5 +376,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [ { "levelIid": "e1e1cf70-bde0-11f1-a54d-fb7c9bac9ed3", "dir": "s" }, { "levelIid": "0422f9d0-96d0-11f1-a239-d7fe97153aa0", "dir": "w" }, { "levelIid": "5d7667b0-bde0-11f1-b683-bb88aaf7424a", "dir": "e" } ]
+	"__neighbours": []
 }
