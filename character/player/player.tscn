@@ -38,6 +38,9 @@
 [ext_resource type="AudioStream" uid="uid://cp2v82vga5oll" path="res://audio/sfx/pickup_02.ogg" id="42_pickup2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ed2qs"]
+size = Vector2(256, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2r15"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oul6g"]
 size = Vector2(96, 240)
@@ -127,12 +130,38 @@ position = Vector2(112, -8)
 scale = Vector2(2.2251666, 1.8783448)
 texture = ExtResource("10_aph6w")
 
-[node name="Slam" type="Node2D" parent="Attacks" unique_id=823905425 node_paths=PackedStringArray("player")]
+[node name="Slam" type="Node2D" parent="Attacks" unique_id=823905425 node_paths=PackedStringArray("player", "player_health", "invuln_component", "hurtbox")]
 script = ExtResource("18_ywhvj")
 slam_velocity = ExtResource("19_7mvkq")
 player = NodePath("../..")
+player_health = NodePath("../../PlayerHealthComponent")
+invuln_component = NodePath("../../InvulnComponent")
+hurtbox = NodePath("SlamArea")
+damage = 1
+rebound_speed = 1400.0
 slam_control_resist = 0.2
 metadata/_custom_type_script = "uid://bpcuvwmp3dj8p"
+
+[node name="Timer" type="Timer" parent="Attacks/Slam" unique_id=2895830]
+
+[node name="SlamArea" type="Area2D" parent="Attacks/Slam" unique_id=397368005 node_paths=PackedStringArray("player", "collision_shape", "attack_timer")]
+collision_layer = 0
+collision_mask = 40
+monitoring = false
+script = ExtResource("7_jo6ux")
+player = NodePath("../../..")
+collision_shape = NodePath("CollisionShape2D")
+attack_timer = NodePath("../Timer")
+hurtbox_shape = Vector2(256, 64)
+offset = Vector2(0, -16)
+swing_duration = -1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attacks/Slam/SlamArea" unique_id=1513578250]
+shape = SubResource("RectangleShape2D_ed2qs")
+
+[node name="SwingDuration" type="Timer" parent="Attacks/Slam/SlamArea" unique_id=243478538]
+wait_time = 0.1
+one_shot = true
 
 [node name="Uppercut" type="Node2D" parent="Attacks" unique_id=1880163021 node_paths=PackedStringArray("player", "player_movement")]
 script = ExtResource("8_0cf6c")
@@ -164,12 +193,7 @@ metadata/_custom_type_script = "uid://cg00jpsjgo1fo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attacks/Uppercut/PlayerHurtbox" unique_id=1886765406]
 position = Vector2(110, 0)
-shape = SubResource("RectangleShape2D_ed2qs")
-
-[node name="Sprite2D" type="Sprite2D" parent="Attacks/Uppercut/PlayerHurtbox" unique_id=643035562]
-position = Vector2(112, -8)
-scale = Vector2(1.3085072, 2.158197)
-texture = ExtResource("10_aph6w")
+shape = SubResource("RectangleShape2D_s2r15")
 
 [node name="DashSlash" type="Node2D" parent="Attacks" unique_id=1018780961 node_paths=PackedStringArray("player", "player_movement", "hurtbox")]
 script = ExtResource("9_v2h1c")
@@ -254,7 +278,8 @@ script = ExtResource("5_eu8pa")
 maximum_hp = 100
 metadata/_custom_type_script = "uid://drt58jn726c1u"
 
-[node name="PlayerHitbox" parent="." unique_id=1843909000 node_paths=PackedStringArray("health_component", "invuln_component", "paintguard_component") instance=ExtResource("14_muf2e")]
+[node name="PlayerHitbox" parent="." unique_id=1843909000 node_paths=PackedStringArray("player", "health_component", "invuln_component", "paintguard_component") instance=ExtResource("14_muf2e")]
+player = NodePath("..")
 health_component = NodePath("../PlayerHealthComponent")
 invuln_component = NodePath("../InvulnComponent")
 paintguard_component = NodePath("../Paint Guard")
