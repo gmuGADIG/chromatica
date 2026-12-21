@@ -3017,11 +3017,12 @@ script = ExtResource("1_4444p")
 size = Vector2(128, 128)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1484906136]
+position = Vector2(-64, -128)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_12j5o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=97682463]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2072520981]
-position = Vector2(64, 64)
+position = Vector2(0, -64)
 shape = SubResource("RectangleShape2D_0c816")

@@ -10,6 +10,7 @@ const gate_packed = preload("res://world/LdtkObjects/Gate.tscn")
 func post_import(entity_layer: LDTKEntityLayer) -> LDTKEntityLayer:
 	var entities: Array = entity_layer.entities
 	for entity: Dictionary in entities:
+		print("I AM GOING TO GATE")
 		if entity_has_tag(entity, "AreaTrigger"):
 			var identifier : String = entity.definition["identifier"]
 			var area_trigger_packed : PackedScene = (
@@ -47,6 +48,7 @@ func post_import(entity_layer: LDTKEntityLayer) -> LDTKEntityLayer:
 					new_area_trigger.ref = ref
 					Util.add_unresolved_reference(new_area_trigger, "ref")
 		elif entity_has_tag(entity, "Gate"):
+			print("I AM GOING TO GATE")
 			var identifier : String = entity.definition["identifier"]
 			var area_trigger_packed : PackedScene = (
 					gate_packed if identifier == "Gate"

@@ -24,7 +24,8 @@ buses/default_bus_layout="uid://b23cycdwm8b8d"
 EventHandler="uid://b3gmulvl2er2i"
 Progression="*uid://dnehowbc6uetq"
 ScreenTransition="*uid://cdgoqyx2mi2lf"
-Dialogue="*uid://b5jgpijctvfkb"
+MainMusicPlayer="*uid://3lris5j0nmj4"
+Dialogue="*uid://c00wh1oryqoaq"
 
 [display]
 
