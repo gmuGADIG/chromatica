@@ -141,5 +141,5 @@
 			"entityInstances": []
 		}
 	],
-	"__neighbours": [ { "levelIid": "5564b330-bde0-11f1-959f-179d63fe71d9", "dir": "s" }, { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "w" }, { "levelIid": "7ce23a70-bde0-11f1-b683-f19e4ce3b01e", "dir": "e" } ]
+	"__neighbours": [ { "levelIid": "7732ff60-bde0-11f1-b683-bff43657f71b", "dir": "w" }, { "levelIid": "7ce23a70-bde0-11f1-b683-f19e4ce3b01e", "dir": "e" } ]
 }
