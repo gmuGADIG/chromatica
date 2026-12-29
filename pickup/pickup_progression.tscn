@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://gvq8o64pbrwt"]
+
+[ext_resource type="PackedScene" uid="uid://d2xedqxv2bd6p" path="res://pickup/pickup.tscn" id="1_6i0rk"]
+[ext_resource type="Script" uid="uid://diq8wcb3gycug" path="res://pickup/pickup_progression.gd" id="2_6i0rk"]
+[ext_resource type="Texture2D" uid="uid://d7w04tbm6t50" path="res://temp/temp_art/egg_portrait.png" id="3_md6g4"]
+
+[node name="PickupProgression" unique_id=1498291215 instance=ExtResource("1_6i0rk")]
+script = ExtResource("2_6i0rk")
+item = 0
+
+[node name="Sprite2D" parent="." index="1" unique_id=1968873927]
+position = Vector2(-1.9999962, -61.999992)
+texture = ExtResource("3_md6g4")
+offset = Vector2(0, 0)

@@ -9,9 +9,7 @@ class_name DashSlash
 ## set to RED for now because that's just how brush_swing is, but maybe it
 ## shoudln't, not yet.
 func _ready() -> void:
-	hurtbox.enemy_hit.connect(func(enemy: EnemyHitbox) -> void:
-		enemy.hit(DamageInfo.new(dash_damage,player.paint_selector.current_color))
-	)
+	hurtbox.enemy_hit.connect(hit)
 
 @export_group("Parameters")
 #seconds before player can dash again
@@ -72,3 +70,5 @@ func dash_slash() -> void:
 func is_dashing_slashing() -> bool:
 	return player.state == player.State.DASH_SLASH
 	
+func hit(enemy: EnemyHitbox) -> void:
+	enemy.hit(DamageInfo.new(dash_damage,player.paint_selector.current_color))

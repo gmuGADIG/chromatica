@@ -25,6 +25,7 @@ EventHandler="uid://b3gmulvl2er2i"
 Progression="*uid://dnehowbc6uetq"
 ScreenTransition="*uid://cdgoqyx2mi2lf"
 Dialogue="*uid://c00wh1oryqoaq"
+MainMusicPlayer="*uid://3lris5j0nmj4"
 
 [display]
 

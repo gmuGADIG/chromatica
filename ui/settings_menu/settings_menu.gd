@@ -3,7 +3,15 @@ class_name SettingsMenu
 
 signal closed
 
+@onready var _sliders: Dictionary[String, HSlider] = {
+	"Master": $TextureRect/VBoxContainer/HBoxContainer/MasterVolumeSlider,
+	"BGM": $TextureRect/VBoxContainer/HBoxContainer2/BGMVolumeSlider,
+	"SFX": $TextureRect/VBoxContainer/HBoxContainer3/SFXVolumeSlider,
+}
+
 func open() -> void:
+	for bus in _sliders:
+		_sliders[bus].set_value_no_signal(db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(bus))))
 	%BackButton.grab_focus()
 	show()
 
