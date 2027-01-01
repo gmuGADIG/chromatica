@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_073wj"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_5ttw7"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/cutscene_theme.ogg" id="3_wgf6u"]
+
+[sub_resource type="Curve" id="Curve_i661n"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 0.14644662), 1.1107208, 1.1107208, 0, 0, Vector2(0.5, 0.5), 1.5707964, 1.5707964, 0, 0, Vector2(0.75, 0.8535534), 1.1107208, 1.1107208, 0, 0, Vector2(1, 1), 1.9236707e-16, 1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_mdnsf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8535534), -1.1107208, -1.1107208, 0, 0, Vector2(0.5, 0.5), -1.5707964, -1.5707964, 0, 0, Vector2(0.75, 0.14644662), -1.1107208, -1.1107208, 0, 0, Vector2(1, 0), -1.9236707e-16, -1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_d6eyn"]
+script = ExtResource("2_5ttw7")
+section_name = "frame 1"
+section_start = 1.65
+section_end = 2.125
+loop = true
+fade_in_curve = SubResource("Curve_i661n")
+fade_out_curve = SubResource("Curve_mdnsf")
+
+[sub_resource type="Curve" id="Curve_85i5r"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 0.14644662), 1.1107208, 1.1107208, 0, 0, Vector2(0.5, 0.5), 1.5707964, 1.5707964, 0, 0, Vector2(0.75, 0.8535534), 1.1107208, 1.1107208, 0, 0, Vector2(1, 1), 1.9236707e-16, 1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_68g2y"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8535534), -1.1107208, -1.1107208, 0, 0, Vector2(0.5, 0.5), -1.5707964, -1.5707964, 0, 0, Vector2(0.75, 0.14644662), -1.1107208, -1.1107208, 0, 0, Vector2(1, 0), -1.9236707e-16, -1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_k5bot"]
+script = ExtResource("2_5ttw7")
+section_name = "frame 2"
+section_start = 9.99
+section_end = 10.44
+loop = true
+fade_in_curve = SubResource("Curve_85i5r")
+fade_out_curve = SubResource("Curve_68g2y")
+
+[sub_resource type="Curve" id="Curve_mpe2n"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 0.14644662), 1.1107208, 1.1107208, 0, 0, Vector2(0.5, 0.5), 1.5707964, 1.5707964, 0, 0, Vector2(0.75, 0.8535534), 1.1107208, 1.1107208, 0, 0, Vector2(1, 1), 1.9236707e-16, 1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_n6nvn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8535534), -1.1107208, -1.1107208, 0, 0, Vector2(0.5, 0.5), -1.5707964, -1.5707964, 0, 0, Vector2(0.75, 0.14644662), -1.1107208, -1.1107208, 0, 0, Vector2(1, 0), -1.9236707e-16, -1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_tx23o"]
+script = ExtResource("2_5ttw7")
+section_name = "frame 3"
+section_start = 17.25
+section_end = 18.1
+loop = true
+fade_period = 0.4
+fade_in_curve = SubResource("Curve_mpe2n")
+fade_out_curve = SubResource("Curve_n6nvn")
+
+[sub_resource type="Curve" id="Curve_nvj03"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 0.14644662), 1.1107208, 1.1107208, 0, 0, Vector2(0.5, 0.5), 1.5707964, 1.5707964, 0, 0, Vector2(0.75, 0.8535534), 1.1107208, 1.1107208, 0, 0, Vector2(1, 1), 1.9236707e-16, 1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_1dvf1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8535534), -1.1107208, -1.1107208, 0, 0, Vector2(0.5, 0.5), -1.5707964, -1.5707964, 0, 0, Vector2(0.75, 0.14644662), -1.1107208, -1.1107208, 0, 0, Vector2(1, 0), -1.9236707e-16, -1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_5ndfv"]
+script = ExtResource("2_5ttw7")
+section_name = "frame 4"
+section_start = 29.16
+section_end = 29.76
+fade_period = 0.3
+fade_in_curve = SubResource("Curve_nvj03")
+fade_out_curve = SubResource("Curve_1dvf1")
+
+[sub_resource type="Curve" id="Curve_qo6p3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 0.14644662), 1.1107208, 1.1107208, 0, 0, Vector2(0.5, 0.5), 1.5707964, 1.5707964, 0, 0, Vector2(0.75, 0.8535534), 1.1107208, 1.1107208, 0, 0, Vector2(1, 1), 1.9236707e-16, 1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_etgwx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.25, 0.8535534), -1.1107208, -1.1107208, 0, 0, Vector2(0.5, 0.5), -1.5707964, -1.5707964, 0, 0, Vector2(0.75, 0.14644662), -1.1107208, -1.1107208, 0, 0, Vector2(1, 0), -1.9236707e-16, -1.9236707e-16, 0, 0]
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_jhexf"]
+script = ExtResource("2_5ttw7")
+section_name = "frame 5"
+section_start = 36.43
+section_end = 37.63
+loop = true
+fade_period = 0.6
+fade_in_curve = SubResource("Curve_qo6p3")
+fade_out_curve = SubResource("Curve_etgwx")
+
+[resource]
+script = ExtResource("1_073wj")
+song_file = ExtResource("3_wgf6u")
+sections = Array[ExtResource("2_5ttw7")]([SubResource("Resource_d6eyn"), SubResource("Resource_k5bot"), SubResource("Resource_tx23o"), SubResource("Resource_5ndfv"), SubResource("Resource_jhexf")])

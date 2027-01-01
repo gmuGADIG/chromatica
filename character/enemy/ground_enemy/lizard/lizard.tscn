@@ -24,7 +24,7 @@ offset_bottom = -400.0
 position = Vector2(0, -243.07)
 sprite_frames = ExtResource("3_e1jfj")
 animation = &"idle"
-frame_progress = 0.55351686
+frame_progress = 0.24132891
 flip_h = false
 
 [node name="EnemyHitbox" parent="." index="2" unique_id=1147118622]
@@ -34,7 +34,6 @@ position = Vector2(0, -175)
 shape = SubResource("RectangleShape2D_e1jfj")
 
 [node name="HealthBar" parent="." index="5" unique_id=1894704178]
-visible = false
 offset_top = -410.0
 offset_bottom = -383.0
 

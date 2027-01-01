@@ -12,8 +12,12 @@ extends Node2D
 @export var base_bucket_heal_amount : int = 5
 @export var heal_duration : float = 1.0
 
+signal paint_buckets_changed(count: int)
 var max_paint_buckets : int
-var current_paint_buckets : int
+var current_paint_buckets : int:
+	set(v):
+		paint_buckets_changed.emit(v - current_paint_buckets)
+		current_paint_buckets = v
 
 
 

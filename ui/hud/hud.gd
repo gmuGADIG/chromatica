@@ -1,11 +1,19 @@
 extends Control
 
+@onready var pause_menu: PauseMenu = $PauseMenu
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var player : Player = get_tree().get_first_node_in_group("player")
+	#var player : Player = get_tree().get_first_node_in_group("player")
+	$CompendiumButton.pressed.connect(_on_compendium_button_pressed)
+	pause_menu.pause_menu_opened.connect(_on_game_paused)
+	pause_menu.pause_menu_closed.connect(_on_game_unpaused)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _on_compendium_button_pressed() -> void:
+	if Dialogue.is_playing(): return
+	$Compendium.visible = !$Compendium.visible
+	get_tree().paused = !get_tree().paused
+	
+func _on_game_paused() -> void:
+	$CompendiumButton.hide()
+func _on_game_unpaused() -> void:
+	$CompendiumButton.show()

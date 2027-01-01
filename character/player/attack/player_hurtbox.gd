@@ -24,7 +24,8 @@ const MASK : int = 1<<3 | 1<<5
 		_update_hurtbox_shape()
 
 @export_group("Timing")
-##The time (in seconds) that the hitbox exists
+##The time (in seconds) that the hitbox exists. 
+##Set to -1.0 if the attack ends for reasons other than a timer.
 @export var swing_duration: float = 0.1
 
 @export_group("Debug")
@@ -51,10 +52,10 @@ func _ready() -> void:
 	hide()
 	collision_shape.shape = RectangleShape2D.new()
 	_update_hurtbox_shape()
-	area_entered.connect(_on_area_entered)	
-	attack_timer.wait_time = swing_duration
-	
-	attack_timer.timeout.connect(end_attack)
+	area_entered.connect(_on_area_entered)
+	if swing_duration>0.0:
+		attack_timer.wait_time = swing_duration
+		attack_timer.timeout.connect(end_attack)
 
 func start_attack(dir: Vector2) -> void:
 	if dir.is_equal_approx(Vector2.RIGHT):
@@ -71,19 +72,17 @@ func start_attack(dir: Vector2) -> void:
 	hit_things.clear()
 	monitoring = true
 	show()
+	if swing_duration<0: return
 	attack_timer.start(swing_duration)
 
 func end_attack() -> void:
-	monitoring = false
+	set_deferred("monitoring", false)
 	hide()
 	finished.emit()
 
 func _on_area_entered(area: Area2D) -> void:
-#	if hit_things.has(area):
-#		return
 	if area is EnemyHitbox:
-		#enemy_hit.emit(area)
-		area.hit(DamageInfo.new(1, Paint.Hue.RED))
+		enemy_hit.emit(area)
 		hit_things.append(area)
 	if area is ObjectHitbox:
 		area.hit(DamageInfo.new(1, Paint.Hue.RED))
@@ -91,5 +90,6 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _update_hurtbox_shape() -> void:
+	if Engine.is_editor_hint(): return
 	collision_shape.shape.size = hurtbox_shape
 	collision_shape.position = offset

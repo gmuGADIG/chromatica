@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b24vtdsfba5b0"]
+
+[ext_resource type="Script" uid="uid://v1qixns1is12" path="res://character/player/particle_effects/paint_splash.gd" id="1_v27sg"]
+
+[sub_resource type="Gradient" id="Gradient_v27sg"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v27sg"]
+gradient = SubResource("Gradient_v27sg")
+width = 16
+height = 16
+
+[node name="PaintSplash" type="CPUParticles2D" unique_id=423226802]
+emitting = false
+amount = 20
+texture = SubResource("GradientTexture2D_v27sg")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.5
+emission_shape = 1
+emission_sphere_radius = 40.0
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.77
+initial_velocity_max = 400.0
+script = ExtResource("1_v27sg")

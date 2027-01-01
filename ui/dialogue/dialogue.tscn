@@ -6,6 +6,12 @@
 [ext_resource type="Resource" uid="uid://dbybooi7kwphd" path="res://character/npc/npcs/temp/egg.tres" id="4_vqqoj"]
 [ext_resource type="Resource" uid="uid://bq5pmf1jk7dun" path="res://character/npc/npcs/temp/garonic.tres" id="5_mfx2q"]
 [ext_resource type="Resource" uid="uid://b6rpc2vh3bxsl" path="res://character/npc/npcs/ren/ren.tres" id="6_135c7"]
+[ext_resource type="AudioStream" uid="uid://b7qm3puv1t0jj" path="res://audio/sfx/npc_talking.ogg" id="7_talksfx"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_talk"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("7_talksfx")
 
 [node name="Dialogue" type="CanvasLayer" unique_id=1222258479 node_paths=PackedStringArray("dialogue_box", "character_portrait", "character_name_box")]
 script = ExtResource("1_8q5o4")
@@ -111,3 +117,7 @@ theme_override_font_sizes/mono_font_size = 30
 bbcode_enabled = true
 text = "[wave]Is that a[/wave] [shake amp=30.0]dead body?[/shake]"
 fit_content = true
+
+[node name="TalkSound" type="AudioStreamPlayer" parent="." unique_id=1718300132]
+stream = SubResource("AudioStreamRandomizer_talk")
+bus = &"SFX"

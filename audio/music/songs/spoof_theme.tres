@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Song" format=3]
+
+[ext_resource type="Script" path="res://audio/music/song_resource/song.gd" id="1_pbpv8"]
+[ext_resource type="Script" path="res://audio/music/song_resource/section.gd" id="2_xidrw"]
+[ext_resource type="AudioStream" path="res://audio/music/songs/spoof_theme.ogg" id="3_yw8op"]
+
+[sub_resource type="Curve" id="Curve_pbpv8"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_xidrw"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_yw8op"]
+script = ExtResource("2_xidrw")
+section_name = "main loop"
+section_end = 73.8
+loop = true
+fade_in_curve = SubResource("Curve_pbpv8")
+fade_out_curve = SubResource("Curve_xidrw")
+
+[resource]
+script = ExtResource("1_pbpv8")
+song_file = ExtResource("3_yw8op")
+sections = Array[ExtResource("2_xidrw")]([SubResource("Resource_yw8op")])
