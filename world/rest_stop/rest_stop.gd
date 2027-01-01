@@ -14,7 +14,16 @@ static var playerRespawnSet: bool = false
 func _ready() -> void:
 	# When the interact region is interacted with, set_respawn is called
 	interactRegion.interacted.connect(set_respawn)
+	update_visuals()
 
 func set_respawn() -> void:
 	# Respawn position is set to the position of this instance
 	playerRespawnPosition = self.global_position
+	update_visuals()
+
+# Updates the visuals of the rest stop to communicate if it is set
+func update_visuals() -> void:
+	if playerRespawnPosition == self.global_position:
+		$Sprite2D.modulate = Color(1,1,1,1)
+	else:
+		$Sprite2D.modulate = Color(0,0,0,1)
