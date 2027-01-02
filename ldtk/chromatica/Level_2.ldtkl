@@ -51,7 +51,27 @@
 			"seed": 1229108,
 			"overrideTilesetUid": null,
 			"gridTiles": [],
-			"entityInstances": []
+			"entityInstances": [
+				{
+					"__identifier": "HermitCrab",
+					"__grid": [112,174],
+					"__pivot": [0.5,1],
+					"__tags": ["Enemy"],
+					"__tile": null,
+					"__smartColor": "#BE4A2F",
+					"iid": "71f5e2a0-e4f0-11f1-8523-eff822c0e3f1",
+					"width": 128,
+					"height": 128,
+					"defUid": 17,
+					"px": [1800,2800],
+					"fieldInstances": [
+						{ "__identifier": "Enemy", "__type": "LocalEnum.Enemy", "__value": "HermitCrab", "__tile": null, "defUid": 26, "realEditorValues": [] },
+						{ "__identifier": "FacingDirection", "__type": "LocalEnum.FacingDirection", "__value": "Left", "__tile": null, "defUid": 40, "realEditorValues": [] }
+					],
+					"__worldX": 1800,
+					"__worldY": 2800
+				}
+			]
 		},
 		{
 			"__identifier": "Walls",
